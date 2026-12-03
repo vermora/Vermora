@@ -73,9 +73,11 @@ Every setting is an environment variable. Nothing secret lives in the code.
 | `TOKEN_CA` | empty | Token contract. Empty hides all token UI and holder checks |
 | `TOKEN_SYMBOL` | `VERM` | Token symbol shown on the site |
 | `FREE_MODEL` | `@cf/openai/gpt-oss-120b` | Workers AI model behind `vermora/free` |
-| `CHAIN_ID` | `4663` | Chain used for sign-in and balance checks |
-| `RPC_URL` | Robinhood Chain RPC | RPC for balance and top-up checks |
-| `EXPLORER_URL` | Robinhood Chain explorer | Explorer links |
+| `CHAIN_ID` | `99901` | Chain used for sign-in and balance checks (Elysium) |
+| `RPC_URL` | `https://rpc.elysium.kinetiq.xyz` | RPC for balance checks |
+| `EXPLORER_URL` | Elysium explorer | Explorer links |
+| `BUY_URL_BASE` | `https://montramarkets.xyz/token/` | Buy link; the contract address is appended |
+| `TOKEN_CA_OLD`, `RPC_URL_OLD` | empty / Robinhood Chain RPC | Optional second token whose balance also counts toward holder access |
 | `X_URL`, `TELEGRAM_URL`, `GITHUB_URL` | | Social links; empty links are hidden |
 | `DOWNLOAD_WIN_URL` | empty | Windows app download link |
 | `OPENROUTER_API_KEY` | secret | Optional. With `TREASURY_ADDRESS`, turns on paid OpenRouter models |
@@ -108,7 +110,7 @@ In Settings, choose **Vermora** and enter `https://vermora.xyz` with a key from 
 
 ## Token
 
-`$VERM` is the Vermora token on Pons, Robinhood Chain. The token gives holder access: a larger daily quota for wallets above `HOLDER_MIN`. The contract address is shown on [vermora.xyz](https://vermora.xyz) and [@Vermora_ai](https://x.com/Vermora_ai). Always check the address there before buying.
+`$VERM` is the Vermora token on Elysium, launched on Montra. The token gives holder access: a larger daily quota for wallets above `HOLDER_MIN`. The contract address is shown on [vermora.xyz](https://vermora.xyz) and [@Vermora_ai](https://x.com/Vermora_ai). Always check the address there before buying.
 
 ## License
 

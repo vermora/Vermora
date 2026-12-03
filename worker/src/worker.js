@@ -1,4 +1,4 @@
-// Vermora — one Cloudflare Worker: website, wallet sign-in, ETH credit, agent proxy, projects and live links.
+// Vermora — one Cloudflare Worker: website, wallet sign-in, credit, agent proxy, projects and live links.
 import { Signature } from '@noble/secp256k1';
 import { keccak_256 } from '@noble/hashes/sha3';
 import ASSETS from './assets.js';
@@ -11,9 +11,15 @@ function cfg(env) {
   return {
     name: env.SITE_NAME || 'Vermora',
     treasury: (env.TREASURY_ADDRESS || '').toLowerCase(),
-    chainId: +(env.CHAIN_ID || 4663),
-    rpc: env.RPC_URL || 'https://rpc.mainnet.chain.robinhood.com',
-    explorer: env.EXPLORER_URL || 'https://robinhoodchain.blockscout.com',
+    chainId: +(env.CHAIN_ID || 99901),
+    chainName: env.CHAIN_NAME || 'Elysium',
+    gas: env.GAS_SYMBOL || 'HYPE',
+    rpc: env.RPC_URL || 'https://rpc.elysium.kinetiq.xyz',
+    explorer: env.EXPLORER_URL || 'https://elysium.kinetiq.xyz/explorer',
+    buyBase: env.BUY_URL_BASE || 'https://montramarkets.xyz/token/',
+    launchpad: env.LAUNCHPAD_NAME || 'Montra',
+    caOld: env.TOKEN_CA_OLD || '',
+    rpcOld: env.RPC_URL_OLD || 'https://rpc.mainnet.chain.robinhood.com',
     markup: +(env.MARKUP || 1.25),
     minCredit: +(env.MIN_CREDIT || 0.002),
     welcome: +(env.WELCOME_CREDIT || 0),
@@ -148,17 +154,22 @@ function aiBinding(env) {
   return null;
 }
 const utcDay = () => new Date().toISOString().slice(0, 10);
+async function balanceOn(rpc, ca, address) {
+  const data = '0x70a08231' + address.toLowerCase().replace(/^0x/, '').padStart(64, '0');
+  const call = (d) => fetch(rpc, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'eth_call', params: [{ to: ca, data: d }, 'latest'] }) }).then(r => r.json());
+  const [b, d] = await Promise.all([call(data), call('0x313ce567')]);
+  if (!b || !b.result) throw new Error('rpc');
+  const dec = d && d.result && d.result !== '0x' ? Number(BigInt(d.result)) : 18;
+  return Number(BigInt(b.result === '0x' ? '0x0' : b.result) / 10n ** BigInt(Math.max(0, dec - 6))) / 1e6;
+}
 async function tokenBalance(env, address) {
-  const c = cfg(env); if (!/^0x[0-9a-fA-F]{40}$/.test(c.ca)) return null;
+  const c = cfg(env); if (!isAddr(c.ca)) return null;
   const row = await q1(env, 'SELECT bal, checked FROM holders WHERE address=?', address);
   if (row && now() - row.checked < 600000) return row.bal;
   try {
-    const data = '0x70a08231' + address.toLowerCase().replace(/^0x/, '').padStart(64, '0');
-    const call = (to, d) => fetch(c.rpc, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'eth_call', params: [{ to, data: d }, 'latest'] }) }).then(r => r.json());
-    const [b, d] = await Promise.all([call(c.ca, data), call(c.ca, '0x313ce567')]);
-    if (!b || !b.result) throw new Error('rpc');
-    const dec = d && d.result && d.result !== '0x' ? Number(BigInt(d.result)) : 18;
-    const bal = Number(BigInt(b.result === '0x' ? '0x0' : b.result) / 10n ** BigInt(Math.max(0, dec - 6))) / 1e6;
+    const main = await balanceOn(c.rpc, c.ca, address);
+    let old = 0; if (isAddr(c.caOld)) { try { old = await balanceOn(c.rpcOld, c.caOld, address); } catch (e) { old = 0; } }
+    const bal = main + old;
     await run(env, 'INSERT INTO holders (address, bal, checked) VALUES (?,?,?) ON CONFLICT(address) DO UPDATE SET bal=excluded.bal, checked=excluded.checked', address, bal, now());
     return bal;
   } catch (e) { return row ? row.bal : null; }
@@ -310,7 +321,7 @@ function asset(path, env) {
   let body = a.body;
   if (a.type.startsWith('text/html')) {
     const c = cfg(env);
-    const pub = { credit: c.credit, free: !!aiBinding(env), freeDaily: c.freeDaily, holderMin: c.holderMin, holderDaily: c.holderDaily, name: c.name, chainId: c.chainId, treasury: c.treasury, explorer: c.explorer, markup: c.markup, defaultModel: c.defaultModel, downloadWin: c.downloadWin, ca: c.ca, token: c.tokenSymbol, minTopupEth: c.minTopupEth, x: c.x, telegram: c.telegram, github: c.github, version: VERSION };
+    const pub = { credit: c.credit, free: !!aiBinding(env), freeDaily: c.freeDaily, holderMin: c.holderMin, holderDaily: c.holderDaily, name: c.name, chainId: c.chainId, chainName: c.chainName, gas: c.gas, rpc: c.rpc, buy: c.ca ? c.buyBase + c.ca : '', launchpad: c.launchpad, treasury: c.treasury, explorer: c.explorer, markup: c.markup, defaultModel: c.defaultModel, downloadWin: c.downloadWin, ca: c.ca, token: c.tokenSymbol, minTopupEth: c.minTopupEth, x: c.x, telegram: c.telegram, github: c.github, version: VERSION };
     body = body.replace('</head>', `<script>window.VM=${JSON.stringify(pub).replace(/</g, '\\u003c')}</script></head>`);
   }
   return new Response(body, { headers: { 'content-type': a.type, 'cache-control': a.type.startsWith('text/html') ? 'no-cache' : 'public, max-age=300' } });

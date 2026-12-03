@@ -96,9 +96,9 @@ ol.path b{font-size:24px;font-weight:650;letter-spacing:-.02em}
   <div class="w">
     <span class="mono">$VERM</span>
     <h1 id="h-tk">The token behind Vermora.</h1>
-    <p>$VERM is Vermora's token on Robinhood Chain, launched on Pons. Holding it gives you more of the product today: a bigger free quota for the AI agent, checked straight from your wallet.</p>
+    <p>$VERM is Vermora's token on Elysium, launched on Montra. Holding it gives you more of the product today: a bigger free quota for the AI agent, checked straight from your wallet.</p>
     <div class="ca"><span class="mono">Contract</span><code id="tkca">Published at launch</code><button class="btn" id="tkcopy" hidden>Copy</button></div>
-    <div class="btns"><a class="btn solid" id="tkpons" href="#" hidden>Buy on Pons ↗</a><a class="btn" id="tkexp" href="#" hidden>Explorer ↗</a><a class="btn" href="/app">Try Vermora free</a></div>
+    <div class="btns"><a class="btn solid" id="tkpons" href="#" hidden>Buy on Montra ↗</a><a class="btn" id="tkexp" href="#" hidden>Explorer ↗</a><a class="btn" href="/app">Try Vermora free</a></div>
   </div>
 </section>
 
@@ -110,7 +110,7 @@ ol.path b{font-size:24px;font-weight:650;letter-spacing:-.02em}
       <p>Every wallet gets free agent requests each day. Wallets holding enough $VERM get a larger daily quota, with nothing to stake, claim or sign beyond the normal sign-in.</p>
       <ol>
         <li>Hold $VERM in the wallet you sign in with.</li>
-        <li>Vermora reads your balance on Robinhood Chain. It is checked again every 10 minutes.</li>
+        <li>Vermora reads your balance on Elysium. It is checked again every 10 minutes.</li>
         <li>If you hold enough, your daily quota goes up. Sell below the line and it goes back to the standard quota.</li>
       </ol>
     </div>
@@ -131,11 +131,11 @@ ol.path b{font-size:24px;font-weight:650;letter-spacing:-.02em}
     <span class="mono">Launch facts</span>
     <h2 id="h-facts">How $VERM launches.</h2>
     <div class="grid3">
-      <div><b>Fixed</b><span>Supply is set once at launch on Pons.</span></div>
-      <div><b>Pons</b><span>Launched on a bonding curve that anyone can buy into from the first block.</span></div>
-      <div><b>Robinhood</b><span>Lives on Robinhood Chain. Sign in and hold with any EVM wallet.</span></div>
+      <div><b>Fixed</b><span>Supply is set once at launch on Montra.</span></div>
+      <div><b>Montra</b><span>Launched into a Uniswap v4 pool that holds the whole supply. Launch liquidity is locked for good.</span></div>
+      <div><b>Elysium</b><span>Lives on Elysium, gas paid in HYPE. Sign in and hold with any EVM wallet.</span></div>
     </div>
-    <p style="margin-top:22px">When the bonding curve fills, $VERM graduates to a DEX pool and trades there. Supply, holders and trades are public on Pons and on the explorer.</p>
+    <p style="margin-top:22px">$VERM trades from the first block. Supply, holders and trades are public on Montra and on the Elysium explorer.</p>
   </div>
 </section>
 
@@ -165,8 +165,8 @@ document.querySelectorAll('[data-v="free"]').forEach(function(e){e.textContent=V
 document.querySelectorAll('[data-v="min"]').forEach(function(e){e.textContent=f(V.holderMin||1000000)});
 document.querySelectorAll('[data-v="hold"]').forEach(function(e){e.textContent=V.holderDaily||100});
 if(V.ca){document.getElementById('tkca').textContent=V.ca;var c=document.getElementById('tkcopy');c.hidden=false;c.onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(V.ca).then(function(){c.textContent='Copied'})};
-var p=document.getElementById('tkpons');p.href='https://ponsfamily.com/launchpad/'+V.ca;p.target='_blank';p.rel='noopener';p.hidden=false;
-var x=document.getElementById('tkexp');x.href=(V.explorer||'https://robinhoodchain.blockscout.com')+'/token/'+V.ca;x.target='_blank';x.rel='noopener';x.hidden=false;
+var p=document.getElementById('tkpons');p.href=V.buy||('https://montramarkets.xyz/token/'+V.ca);p.target='_blank';p.rel='noopener';p.hidden=false;
+var x=document.getElementById('tkexp');x.href=(V.explorer||'https://elysium.kinetiq.xyz/explorer')+'/address/'+V.ca;x.target='_blank';x.rel='noopener';x.hidden=false;
 var st=document.getElementById('tkstate');st.textContent='Live';st.className='pill live'}})();
 </script>
 </main>

@@ -11,7 +11,7 @@ const SESS = path.join(HOME, 'sessions');
 const SETTINGS = path.join(HOME, 'settings.json');
 fs.mkdirSync(SESS, { recursive: true });
 
-const DEFAULTS = { mode: 'vermora', baseUrl: '', apiKey: '', orKey: '', model: 'openrouter/auto', workspace: '', auto: false };
+const DEFAULTS = { mode: 'vermora', baseUrl: 'https://vermora.xyz', apiKey: '', orKey: '', model: 'openrouter/auto', workspace: '', auto: false };
 const readJSON = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } };
 let settings = { ...DEFAULTS, ...readJSON(SETTINGS, {}) };
 const saveSettings = () => fs.writeFileSync(SETTINGS, JSON.stringify(settings, null, 2));

@@ -14,7 +14,7 @@ $('out').onclick=async()=>{await VW.logout();location.href='/'};
 if(VM.credit)api('/api/eth-price').then(d=>{$('px').textContent='1 ETH ≈ $'+d.usd.toFixed(0);window._px=d.usd;upd()}).catch(()=>{});
 const upd=()=>{const a=+$('amt').value||0;if(window._px)$('tnote').textContent=a?'≈ '+usd(a*window._px)+' of credit':'';$('tnote').className='note'};
 $('amt').oninput=upd;document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{$('amt').value=b.dataset.a;upd()});
-async function credit(tx){const n=$('tnote');n.className='note';n.textContent='Confirming on Robinhood Chain…';const r=await VW.creditTx(tx);setBal({credit:r.credit});n.className='note ok';n.textContent='Added '+usd(r.usd)+' ('+r.eth+' ETH). Thank you!';loadAct()}
+async function credit(tx){const n=$('tnote');n.className='note';n.textContent='Confirming on-chain…';const r=await VW.creditTx(tx);setBal({credit:r.credit});n.className='note ok';n.textContent='Added '+usd(r.usd)+' ('+r.eth+' ETH). Thank you!';loadAct()}
 $('pay').onclick=async()=>{const b=$('pay'),n=$('tnote');const a=+$('amt').value;if(!(a>0)){n.className='note bad';n.textContent='Enter an amount';return}
   if(a<(VM.minTopupEth||0)){n.className='note bad';n.textContent='Minimum is '+VM.minTopupEth+' ETH';return}
   b.disabled=true;try{n.className='note';n.textContent='Confirm the transfer in your wallet…';const tx=await VW.sendTopup(a);await credit(tx)}catch(e){n.className='note bad';n.textContent=e.message||'Cancelled'}b.disabled=false};

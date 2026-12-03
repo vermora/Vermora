@@ -1,6 +1,6 @@
-/* Vermora wallet helpers — sign-in with an injected EVM wallet, Robinhood Chain switching, ETH top-ups. */
+/* Vermora wallet helpers — sign-in with an injected EVM wallet, chain switching (Elysium), credit top-ups. */
 (function(){
-const VM=window.VM||{chainId:4663};
+const VM=window.VM||{chainId:99901};
 const CHAIN_HEX='0x'+(+VM.chainId).toString(16);
 const api=async(path,opt={})=>{const r=await fetch(path,{credentials:'same-origin',...opt,headers:{'content-type':'application/json',...(opt.headers||{})}});let d={};try{d=await r.json()}catch(e){}if(!r.ok){const e=new Error(d.error||('Request failed ('+r.status+')'));e.status=r.status;throw e}return d};
 function eth(){if(!window.ethereum)throw new Error('No wallet found. Install MetaMask or Rabby, or open this page in your wallet app\'s browser.');return window.ethereum}
@@ -8,7 +8,7 @@ async function account(){const a=await eth().request({method:'eth_requestAccount
 async function ensureChain(){
   const e=eth();const cur=await e.request({method:'eth_chainId'});if(cur===CHAIN_HEX)return;
   try{await e.request({method:'wallet_switchEthereumChain',params:[{chainId:CHAIN_HEX}]})}
-  catch(x){if(x&&(x.code===4902||/Unrecognized|not been added/i.test(x.message||''))){await e.request({method:'wallet_addEthereumChain',params:[{chainId:CHAIN_HEX,chainName:'Robinhood Chain',nativeCurrency:{name:'Ether',symbol:'ETH',decimals:18},rpcUrls:['https://rpc.mainnet.chain.robinhood.com'],blockExplorerUrls:[VM.explorer||'https://robinhoodchain.blockscout.com']}]})}else throw x}
+  catch(x){if(x&&(x.code===4902||/Unrecognized|not been added/i.test(x.message||''))){await e.request({method:'wallet_addEthereumChain',params:[{chainId:CHAIN_HEX,chainName:VM.chainName||'Elysium',nativeCurrency:{name:'HYPE',symbol:VM.gas||'HYPE',decimals:18},rpcUrls:[VM.rpc||'https://rpc.elysium.kinetiq.xyz'],blockExplorerUrls:[VM.explorer||'https://elysium.kinetiq.xyz/explorer']}]})}else throw x}
 }
 async function signIn(){
   const address=await account();
