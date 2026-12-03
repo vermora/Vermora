@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in — Vermora</title><meta property="og:type" content="website"><meta property="og:site_name" content="Vermora"><meta property="og:url" content="https://vermora.xyz/"><meta property="og:title" content="Sign in — Vermora"><meta property="og:description" content="Vermora is an AI agent that turns one sentence into a live website. Free every day, wallet sign-in, no setup."><meta property="og:image" content="https://vermora.xyz/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@Vermora_ai"><meta name="twitter:creator" content="@Vermora_ai"><meta name="twitter:title" content="Sign in — Vermora"><meta name="twitter:description" content="Vermora is an AI agent that turns one sentence into a live website. Free every day, wallet sign-in, no setup."><meta name="twitter:image" content="https://vermora.xyz/og.jpg"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,500..800&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/engraved.css">
+<style>
+.lg{min-height:100vh;min-height:100svh;position:relative;overflow:hidden;background:var(--paper);color:var(--fg)}
+.lg .bgart{position:absolute;inset:0;opacity:1}
+.lg .bgart canvas{width:100%;height:100%}
+.lg .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1fr 330px;align-items:center;gap:40px;min-height:100vh;min-height:100svh;padding:90px 0 40px}
+.lg header{position:absolute;top:18px;left:0;right:0;z-index:3}
+.box{background:rgba(16,19,24,.82);backdrop-filter:blur(14px);border:1px solid var(--line);color:var(--ink);border-radius:22px;overflow:hidden;box-shadow:0 30px 70px rgba(var(--deep-rgb),.35)}
+.box .in{padding:26px 22px 22px;text-align:center}
+.box h2{font:650 22px var(--sans);letter-spacing:-.015em}
+.box .s{font-size:11.5px;opacity:.7;margin:4px 0 18px}
+.oa{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.oa button{border:1px solid var(--line-ink);padding:7px;display:grid;place-items:center;background:#fff}
+.oa button:hover{border-color:var(--ink)}
+.oa svg{width:14px;height:14px}
+.or{font:400 9px var(--mono);opacity:.5;margin:14px 0;position:relative}
+.box label{display:block;text-align:left;font-size:11.5px;font-weight:500;margin-bottom:5px}
+.box input{width:100%;border:1px solid var(--line-ink);padding:8px 10px;font:400 12.5px var(--sans);background:#fff;color:var(--ink);margin-bottom:14px;outline:none}
+.box input:focus{border-color:var(--pri)}
+.box .go{width:100%;border-radius:999px;padding:14px;background:var(--pri);color:#fff;font:600 14px var(--sans);padding:10px;}
+.box .go:hover{background:var(--pri-2)}
+.msg{font-size:12px;color:var(--pri);margin-top:12px;display:none}
+.box .ft{border-top:1px solid var(--line-ink);padding:12px;font-size:11.5px;text-align:center;opacity:.85}
+.box .ft a{color:var(--pri);font-family:var(--mono)}
+@media(max-width:800px){.lg .wrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="lg">
+  <div class="bgart" aria-hidden="true"><canvas id="lgc"></canvas></div>
+  <header><div class="wrap" style="min-height:0;padding:0;display:block"><a class="logo" href="index.html"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="vmg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9DAF8"/><stop offset="1" stop-color="#4776C7"/></linearGradient></defs><path d="M50 52 L92 70 L50 88 L8 70 Z" fill="#3F67AC"/><path d="M50 46 L92 64 L50 82 L8 64 Z" fill="url(#vmg)"/><path d="M50 6 L55.5 26.5 L76 32 L55.5 37.5 L50 58 L44.5 37.5 L24 32 L44.5 26.5 Z" fill="url(#vmg)"/></svg>Vermora</a></div></header>
+  <div class="wrap">
+    <div><h1 class="display split" style="font-size:clamp(56px,6.6vw,104px)">Welcome<br>back.</h1><p class="lead rv d3" style="margin-top:20px">Free AI, live links and your desktop app, in one wallet.</p></div>
+    <div class="box rv d2">
+      <div class="in">
+        <h2>Sign in to Vermora</h2><p class="s">Connect the wallet you'll pay credit from. Signing is free and sends nothing.</p>
+        <button class="go" id="cw" type="button">Connect wallet ▸</button>
+        <p class="msg" id="m"></p>
+        <p class="s" style="margin:16px 0 0;font-size:11px">Network: Robinhood Chain · Works with MetaMask, Rabby and other EVM wallets. On a phone, open this page in your wallet's browser.</p>
+      </div>
+      <div class="ft">New here? Signing in creates your account.</div>
+    </div>
+  </div>
+</main>
+<script>(function(){const c=document.getElementById('lgc');if(!c)return;const x=c.getContext('2d');let W,H,t=0;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function s(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight}s();addEventListener('resize',s);
+const B=[[.2,.3,.55,'74,121,202',.42],[.8,.25,.5,'105,155,240',.3],[.6,.85,.6,'32,65,123',.5]];
+(function f(){t+=rm?0:.004;x.clearRect(0,0,W,H);B.forEach((b,i)=>{const X=(b[0]+Math.sin(t+i*2)*.08)*W,Y=(b[1]+Math.cos(t*1.3+i)*.06)*H,R=b[2]*Math.max(W,H)*.6;const g=x.createRadialGradient(X,Y,0,X,Y,R);g.addColorStop(0,'rgba('+b[3]+','+b[4]+')');g.addColorStop(1,'rgba('+b[3]+',0)');x.fillStyle=g;x.fillRect(0,0,W,H)});if(!rm)requestAnimationFrame(f)})()})();</script>
+<script src="js/site.js"></script>
+<script src="js/wallet.js"></script>
+<script>
+const m=document.getElementById('m'),b=document.getElementById('cw');
+const next=new URLSearchParams(location.search).get('next')||'/dashboard';
+const go=()=>location.href=next.startsWith('/')?next:'/dashboard';
+VW.me().then(u=>{if(u)go()}).catch(()=>{});
+b.addEventListener('click',async()=>{m.style.display='block';m.textContent='Check your wallet to sign…';b.disabled=true;try{await VW.signIn();m.textContent='Signed in.';go()}catch(e){m.textContent=e.message||'Sign-in cancelled';b.disabled=false}});
+</script>
+</body>
+</html>

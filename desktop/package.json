@@ -1,0 +1,17 @@
+{
+  "name": "vermora",
+  "productName": "Vermora",
+  "version": "1.0.0",
+  "description": "Vermora desktop agent",
+  "main": "main.js",
+  "author": "Vermora",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "package": "electron-packager . Vermora --platform=win32 --arch=x64 --icon=renderer/icon.ico --out=out --overwrite"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "@electron/packager": "*"
+  }
+}

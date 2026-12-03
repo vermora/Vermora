@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vermora — One sentence. A live website.</title><meta property="og:type" content="website"><meta property="og:site_name" content="Vermora"><meta property="og:url" content="https://vermora.xyz/"><meta property="og:title" content="Vermora — One sentence. A live website."><meta property="og:description" content="Vermora is an AI agent that writes the code, hosts the result and hands you the link. Sign in with your wallet. Free every day."><meta property="og:image" content="https://vermora.xyz/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@Vermora_ai"><meta name="twitter:creator" content="@Vermora_ai"><meta name="twitter:title" content="Vermora — One sentence. A live website."><meta name="twitter:description" content="Vermora is an AI agent that writes the code, hosts the result and hands you the link. Sign in with your wallet. Free every day."><meta name="twitter:image" content="https://vermora.xyz/og.jpg"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="description" content="Vermora is an AI agent that writes the code, hosts the result and hands you the link. Sign in with your wallet. Free every day.">
+<meta name="theme-color" content="#06080D">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,500..800&family=Inter:wght@400..600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06080D;--bg2:#0A0F1C;--line:rgba(130,165,255,.14);--line2:rgba(130,165,255,.26);--ink:#E9EEF9;--ink2:#9AA6BF;--ink3:#5F6B84;
+  --blue:#4C82FF;--blue2:#2F5FD0;--pale:#C9DAF8;--band:#0D2563;
+  --cond:"Archivo",system-ui,sans-serif;--sans:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,100% - 48px);margin-inline:auto}
+.mono{font:500 11.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.mute{color:var(--ink3)}.blue{color:var(--blue)}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(6,8,13,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font:800 17px var(--cond);font-stretch:85%;letter-spacing:.02em;text-transform:uppercase}
+.logo i{width:30px;height:30px;border-radius:5px;background:var(--blue2);display:grid;place-items:center}
+.logo svg{width:20px;height:20px}
+.nav nav{display:flex;gap:26px;margin:0 auto;font-size:14.5px;color:var(--ink2)}
+.nav nav a:hover{color:var(--ink)}
+.chip{border:1px solid var(--line2);padding:8px 12px;border-radius:3px;color:var(--pale)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 18px;border-radius:3px;border:1px solid var(--line2);font:600 12.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);background:rgba(10,15,28,.6);cursor:pointer}
+.btn:hover{border-color:var(--pale)}
+.btn.pri{background:var(--blue2);border-color:var(--blue);color:#fff}
+.btn.pri:hover{background:var(--blue)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+#engrave{position:absolute;right:-4%;top:0;height:100%;width:68%;display:block}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 28%,rgba(6,8,13,.55) 52%,rgba(6,8,13,0) 75%);z-index:1;pointer-events:none}
+.hero .wrap{position:relative;z-index:2;padding:34px 0 0}
+.meta{display:flex;justify-content:space-between;gap:20px}
+.meta div:last-child{text-align:right}
+.kick{margin-top:64px;color:var(--blue)}
+h1{font:800 clamp(48px,7.4vw,104px)/.9 var(--cond);font-stretch:72%;letter-spacing:-.01em;text-transform:uppercase;margin:18px 0 0;max-width:9.5ch}
+.lead{max-width:44ch;color:var(--ink2);font-size:17px;margin:26px 0 0}
+.prompt{margin-top:28px;max-width:560px;border:1px solid var(--line2);background:rgba(10,15,28,.85);display:flex;align-items:center;border-radius:3px}
+.prompt span{padding:0 14px;color:var(--blue)}
+.prompt input{flex:1;min-width:0;background:none;border:0;outline:none;color:var(--ink);font:15px var(--sans);padding:15px 0}
+.prompt input::placeholder{color:var(--ink3)}
+.prompt .btn{border:0;border-left:1px solid var(--line2);border-radius:0;align-self:stretch}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.ca{margin-top:16px;display:inline-flex;align-items:center;gap:14px;border:1px solid var(--line);padding:9px 12px;border-radius:3px;background:rgba(10,15,28,.7)}
+.ca b{color:var(--blue);font-weight:500}
+.index{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin-top:84px;border-top:1px solid var(--line)}
+.index a{padding:20px 14px 26px 0}
+.index b{display:block;font:700 26px var(--mono);letter-spacing:-.02em}
+.index span{display:block;margin-top:8px}
+.index em{display:block;font-style:normal;margin-top:4px;color:var(--ink3);font:10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.strip{display:flex;justify-content:space-between;padding:14px 0;border-top:1px solid var(--line);color:var(--ink3)}
+
+/* sections */
+.sec{padding:110px 0}
+.head{display:grid;grid-template-columns:170px 1fr auto;gap:28px;align-items:end;margin-bottom:46px}
+.nb{display:flex;align-items:flex-end;gap:10px}.nb svg{width:34px;height:34px;fill:var(--blue);margin-bottom:10px;filter:drop-shadow(0 0 10px rgba(76,130,255,.6))}.nb b{font:800 92px/.8 var(--cond);font-stretch:70%;letter-spacing:-.02em;color:var(--ink)}
+.head h2{font:800 clamp(30px,3.6vw,46px)/.98 var(--cond);font-stretch:78%;text-transform:uppercase;margin:10px 0 0;max-width:22ch}
+.head .r{color:var(--ink3);text-align:right}
+
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{border:1px solid var(--line2);background:var(--bg2);padding:18px;border-radius:3px;display:flex;flex-direction:column;gap:10px;min-height:170px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--blue);transform:translateY(-2px)}
+.card .t{display:flex;justify-content:space-between;align-items:center}
+.card h3{margin:0;font:600 16.5px var(--sans)}
+.live{display:inline-flex;gap:6px;align-items:center;color:var(--blue);font:500 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.live i{width:6px;height:6px;background:var(--blue);box-shadow:0 0 8px var(--blue)}
+.card p{margin:0;color:var(--ink2);font-size:14px;line-height:1.5}
+.card .f{margin-top:auto;display:flex;justify-content:space-between;color:var(--ink3);font:12px var(--mono)}
+
+/* band */
+.band{position:relative;background:var(--band);overflow:hidden}
+.band{background:radial-gradient(80% 120% at 85% 0%,#1A3FA0,#0B1F57 55%,#081638)}
+.band .nb svg{fill:var(--pale)}
+.band .head .mono.blue{color:var(--pale)}
+.tbl{border:1px solid rgba(201,218,248,.25);background:#060A14;border-radius:3px;overflow:hidden}
+.tbl .r{display:grid;grid-template-columns:2.2fr 1fr 1.3fr 2fr 1fr 1fr;gap:12px;padding:15px 18px;border-top:1px solid var(--line);align-items:center;font-size:14.5px}
+.tbl .r:first-child{border-top:0;color:var(--ink3);font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.tbl .m{font:600 15px var(--sans)}
+.tbl .mo{font:12.5px var(--mono);color:var(--ink2)}
+.tbl .p{font:600 14px var(--mono);color:var(--blue)}
+.tbl .go{text-align:right;font:600 11.5px var(--mono);letter-spacing:.12em}
+.tag2{display:inline-block;border:1px solid var(--line2);padding:2px 6px;font:10.5px var(--mono);color:var(--ink2);margin-left:8px}
+
+.paths{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line2);border-radius:3px;overflow:hidden}
+.paths>div{padding:34px;position:relative}
+.paths>div+div{background:linear-gradient(135deg,#0F2A6E,#0A1A44);border-left:1px solid var(--line2)}
+
+.paths h3{font:700 26px var(--sans);letter-spacing:-.02em;margin:14px 0 0}
+.paths ol{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px;position:relative}
+.paths li{display:grid;grid-template-columns:36px 1fr;color:var(--ink2);font-size:15px}
+.paths li b{font:600 12px var(--mono);color:var(--blue)}
+.paths>div+div li b{color:var(--pale)}
+.paths .btn{margin-top:26px;position:relative}
+
+.tok{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line2);border-radius:3px;overflow:hidden}
+.nums>div{padding:22px;border-left:1px solid var(--line2)}.nums>div:first-child{border-left:0}
+.nums b{display:block;font:800 52px/.9 var(--cond);font-stretch:75%}
+.nums span{display:block;margin-top:12px;color:var(--ink2);font-size:14px;line-height:1.45}
+#seal{width:100%;max-width:420px;aspect-ratio:1;display:block;margin-left:auto}
+
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.faq details{border:1px solid var(--line2);background:var(--bg2);border-radius:3px;padding:18px 20px}
+.faq summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:20px}
+.faq summary::after{content:"+";font:500 18px var(--mono);color:var(--blue)}
+.faq details[open] summary::after{content:"−"}
+.faq p{margin:12px 0 0;color:var(--ink2);font-size:15px}
+
+.end{border-top:1px solid var(--line);padding:90px 0;text-align:center;position:relative;overflow:hidden}
+.end h2{font:800 clamp(44px,6vw,84px)/.92 var(--cond);font-stretch:72%;text-transform:uppercase;margin:16px 0 0}
+.end .ctas{justify-content:center;margin-top:30px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--ink3)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.note{position:fixed;left:16px;bottom:16px;z-index:50;background:#0D2563;border:1px solid var(--blue);color:var(--pale);padding:8px 12px;border-radius:3px}
+
+@media (max-width:900px){
+  .nav nav,.chip{display:none}
+  #engrave{width:100%;right:-30%;opacity:.55}
+  .index{grid-template-columns:repeat(3,1fr)}
+  .head{grid-template-columns:1fr}.head .r{text-align:left}
+  .cards{grid-template-columns:1fr 1fr}
+  .tbl .r{grid-template-columns:1.6fr 1fr 1fr}.tbl .r>*:nth-child(n+4){display:none}
+  .paths,.tok,.faq{grid-template-columns:1fr}.paths>div+div{border-left:0;border-top:1px solid var(--line2)}
+  .meta div:last-child{display:none}
+}
+@media (max-width:560px){.cards{grid-template-columns:1fr}.nums{grid-template-columns:1fr}.nums>div{border-left:0;border-top:1px solid var(--line2)}.nums>div:first-child{border-top:0}.nb b{font-size:72px}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="/"><i><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 52 L92 70 L50 88 L8 70 Z" fill="#9DB8F0"/><path d="M50 46 L92 64 L50 82 L8 64 Z" fill="#fff"/><path d="M50 6 L55.5 26.5 L76 32 L55.5 37.5 L50 58 L44.5 37.5 L24 32 L44.5 26.5 Z" fill="#fff"/></svg></i>Vermora</a>
+    <nav aria-label="Main"><a href="#s1">Live links</a><a href="#s2">Models</a><a href="#s3">Build</a><a href="#s4">Token</a><a href="#s5">FAQ</a><a href="/docs">Docs</a><a href="/login" data-auth>Sign in</a></nav>
+    <a class="chip mono" href="/tokenomics">$VERM utility</a>
+    <a class="btn pri" href="/app">Launch app</a>
+  </div>
+</header>
+
+<section class="hero">
+  <canvas id="engrave" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="meta mono mute">
+      <div>AI web agent<br>Robinhood Chain · Free daily</div>
+      <div>Models online <span class="blue" id="mon">6/6</span><br><span id="clock">—</span> UTC</div>
+    </div>
+    <div class="kick mono">01 / One sentence to a live website</div>
+    <h1>One sentence. A live website.</h1>
+    <p class="lead">Describe the site you want. Vermora writes every file, hosts it and hands you the link. Sign in with your wallet. Free every day.</p>
+    <form class="prompt" action="/app" method="get">
+      <span class="mono">&gt;_</span>
+      <input name="q" required placeholder="A launch page for my token with a countdown…" aria-label="Describe your website">
+      <button class="btn pri" type="submit">Build</button>
+    </form>
+    <div class="ctas"><a class="btn" href="/download/windows" data-win>Download for Windows ↓</a><a class="btn" href="#s2">Model index →</a><a class="btn" href="/tokenomics">$VERM token →</a></div>
+    <div class="ca mono"><b>● $VERM CA</b><span class="mute" data-ca>Published at launch</span><button class="chip" style="padding:4px 8px;background:none;color:inherit;cursor:pointer" data-copy-ca>Copy CA</button></div>
+    <div class="index">
+      <a href="#s1"><b>01</b><span class="mono">Live links</span><em>Online from file one</em></a>
+      <a href="#s2"><b>02</b><span class="mono">Model index</span><em>Free + your key</em></a>
+      <a href="#s3"><b>03</b><span class="mono">Two ways</span><em>Web and Windows</em></a>
+      <a href="#s4"><b>04</b><span class="mono">$VERM</span><em>More for holders</em></a>
+      <a href="#s5"><b>05</b><span class="mono">API</span><em>OpenAI compatible</em></a>
+      <a href="#s5"><b>06</b><span class="mono">FAQ</span><em>Before you start</em></a>
+    </div>
+    <div class="strip mono"><span>Vermora | One sentence. A live website.</span><span>Robinhood Chain · ID 4663</span></div>
+  </div>
+</section>
+
+<section class="sec" id="s1">
+  <div class="wrap">
+    <div class="head">
+      <div class="nb"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6 L57 33 L84 40 L57 47 L50 74 L43 47 L16 40 L43 33 Z"/></svg><b>01</b></div>
+      <div><span class="mono blue">Hosted on build</span><h2>Every project gets its own live link.</h2></div>
+      <div class="r mono">Sample projects<br>updated live</div>
+    </div>
+    <div class="cards">
+      <a class="card" href="/app"><div class="t"><h3>$NOVA launch</h3><span class="live"><i></i>Live</span></div><p>Token launch page with a countdown and a waitlist.</p><div class="f"><span>3 files</span><span>Open ↗</span></div></a>
+      <a class="card" href="/app"><div class="t"><h3>Relay docs</h3><span class="live"><i></i>Live</span></div><p>API reference with search, auth guide and endpoints.</p><div class="f"><span>5 files</span><span>Open ↗</span></div></a>
+      <a class="card" href="/app"><div class="t"><h3>Mara Lind</h3><span class="live"><i></i>Live</span></div><p>Photography portfolio with a full-screen gallery.</p><div class="f"><span>4 files</span><span>Open ↗</span></div></a>
+      <a class="card" href="/app"><div class="t"><h3>Block Dodge</h3><span class="live"><i></i>Live</span></div><p>A small browser game with a saved high score.</p><div class="f"><span>2 files</span><span>Open ↗</span></div></a>
+      <a class="card" href="/app"><div class="t"><h3>Pulse dashboard</h3><span class="live"><i></i>Live</span></div><p>Metrics page with charts from a public API.</p><div class="f"><span>4 files</span><span>Open ↗</span></div></a>
+      <a class="card" href="/app"><div class="t"><h3>Northline studio</h3><span class="live"><i></i>Live</span></div><p>Agency site with case studies and a contact form.</p><div class="f"><span>6 files</span><span>Open ↗</span></div></a>
+      <a class="card" href="/app"><div class="t"><h3>Fee calculator</h3><span class="live"><i></i>Live</span></div><p>A swap fee and slippage calculator in one page.</p><div class="f"><span>2 files</span><span>Open ↗</span></div></a>
+      <a class="card" href="/app"><div class="t"><h3>Event RSVP</h3><span class="live"><i></i>Live</span></div><p>Meetup page with schedule, speakers and RSVP.</p><div class="f"><span>3 files</span><span>Open ↗</span></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec band" id="s2">
+  <div class="wrap" style="position:relative">
+    <div class="head">
+      <div class="nb"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6 L57 33 L84 40 L57 47 L50 74 L43 47 L16 40 L43 33 Z"/></svg><b>02</b></div>
+      <div><span class="mono blue">Free and bring-your-own</span><h2>Live model index.</h2></div>
+      <div class="r mono" style="color:var(--pale);opacity:.75">One key<br>every model</div>
+    </div>
+    <div class="tbl">
+      <div class="r"><span>Model</span><span>Provider</span><span>Access</span><span>Best for</span><span>Price</span><span class="go">Use</span></div>
+      <div class="r"><span class="m">Vermora Free <span class="tag2">default</span></span><span class="mo">Cloudflare</span><span class="mo">Wallet</span><span class="mo">Sites, pages, small apps</span><span class="p">Free</span><span class="go">Build ↗</span></div>
+      <div class="r"><span class="m">DeepSeek</span><span class="mo">DeepSeek</span><span class="mo">Your key</span><span class="mo">Reasoning, longer builds</span><span class="p">Free tier</span><span class="go">Build ↗</span></div>
+      <div class="r"><span class="m">Qwen3 Coder</span><span class="mo">Alibaba</span><span class="mo">Your key</span><span class="mo">Code-heavy projects</span><span class="p">Free tier</span><span class="go">Build ↗</span></div>
+      <div class="r"><span class="m">Claude Sonnet</span><span class="mo">Anthropic</span><span class="mo">Your key</span><span class="mo">Polished UI, long edits</span><span class="p">Live rate</span><span class="go">Build ↗</span></div>
+      <div class="r"><span class="m">GPT</span><span class="mo">OpenAI</span><span class="mo">Your key</span><span class="mo">General builds</span><span class="p">Live rate</span><span class="go">Build ↗</span></div>
+      <div class="r"><span class="m">Gemini</span><span class="mo">Google</span><span class="mo">Your key</span><span class="mo">Large inputs, docs</span><span class="p">Live rate</span><span class="go">Build ↗</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="s3">
+  <div class="wrap">
+    <div class="head">
+      <div class="nb"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6 L57 33 L84 40 L57 47 L50 74 L43 47 L16 40 L43 33 Z"/></svg><b>03</b></div>
+      <div><span class="mono blue">Execution</span><h2>Two ways to build with Vermora.</h2></div>
+      <div></div>
+    </div>
+    <div class="paths">
+      <div>
+        <span class="mono blue">Path A · Web app</span>
+        <h3>Build and host in the browser</h3>
+        <ol><li><b>01</b>Sign in with your wallet, no gas.</li><li><b>02</b>Describe the site in one sentence.</li><li><b>03</b>The agent writes and hosts every file.</li><li><b>04</b>Share the live link, edit any time.</li></ol>
+        <a class="btn pri" href="/app">Start building free</a>
+      </div>
+      <div>
+        <span class="mono" style="color:var(--pale)">Path B · Windows app</span>
+        <h3>Work inside your own folders</h3>
+        <ol><li><b>01</b>Pick a folder on your computer.</li><li><b>02</b>The agent reads, writes and runs commands.</li><li><b>03</b>It asks before every change.</li><li><b>04</b>Publish the folder to a live link.</li></ol>
+        <a class="btn" href="/download/windows" data-win style="border-color:rgba(201,218,248,.4)">Download for Windows</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="s4" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div class="nb"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6 L57 33 L84 40 L57 47 L50 74 L43 47 L16 40 L43 33 Z"/></svg><b>04</b></div>
+      <div><span class="mono blue">$VERM</span><h2>Hold the token. Build more every day.</h2></div>
+      <div></div>
+    </div>
+    <div class="tok">
+      <div>
+        <div class="nums">
+          <div><b class="blue" data-v="hold">100</b><span>free requests a day for $VERM holders</span></div>
+          <div><b data-v="free">25</b><span>free requests a day for every wallet</span></div>
+          <div><b>0</b><span>things to stake or claim. Just hold it</span></div>
+        </div>
+        <p style="color:var(--ink2);margin:18px 0 0;font-size:15px">Hold <span data-v="min">1,000,000</span> $VERM in the wallet you sign in with. Your balance is read on Robinhood Chain.</p>
+        <div class="ctas" style="margin-top:22px"><a class="btn pri" href="/tokenomics">How holder access works</a><a class="btn" id="hpons" href="/tokenomics">$VERM on Pons ↗</a></div>
+      </div>
+      <canvas id="seal" aria-hidden="true"></canvas>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="s5" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div class="nb"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6 L57 33 L84 40 L57 47 L50 74 L43 47 L16 40 L43 33 Z"/></svg><b>05</b></div>
+      <div><span class="mono blue">Before you start</span><h2>Questions, answered.</h2></div>
+      <div></div>
+    </div>
+    <div class="faq">
+      <details open><summary>Is it really free?</summary><p>Every wallet gets free agent requests each day on Vermora Free. The count resets at 00:00 UTC.</p></details>
+      <details><summary>What can it build?</summary><p>Anything that runs in a browser: landing pages, portfolios, docs, dashboards, small tools and games.</p></details>
+      <details><summary>Do I need an account?</summary><p>Your wallet is your account. Sign one message, with no gas and no email.</p></details>
+      <details><summary>Can I use my own models?</summary><p>Yes. Add your OpenRouter key and pick from hundreds of models. It stays in your browser.</p></details>
+      <details><summary>Is there an API?</summary><p>Yes. Create a vm_ key and point any OpenAI-compatible SDK at the /v1 endpoint.</p></details>
+      <details><summary>Where do my sites live?</summary><p>Each project gets its own link, online from the first file. Take it down or bring it back from the dashboard.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap">
+    <span class="mono blue">06 / Get started</span>
+    <h2>Your first link is one sentence away.</h2>
+    <div class="ctas"><a class="btn pri" href="/app">Start building free</a><a class="btn" href="/docs">Read the docs</a></div>
+  </div>
+</section>
+
+<footer><div class="wrap mono"><span>© 2026 Vermora</span><span>Robinhood Chain · ID 4663</span><span><a href="#" data-soc="x">X @Vermora_ai</a> · <a href="#" data-soc="telegram">Telegram</a> · <a href="#" data-soc="github">GitHub</a> · <a href="/docs#terms">Terms</a></span></div></footer>
+
+<script>
+(function(){
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* UTC clock */
+const ck=document.getElementById('clock');const tick=()=>{ck.textContent=new Date().toISOString().replace('T',' ').slice(0,19)};tick();setInterval(tick,1000);
+
+/* Engraving: horizontal lines displaced by the Vermora mark (spark + layers) */
+function markMask(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
+  const s=Math.min(w,h)/100*.92,ox=(w-100*s)/2+w*.06,oy=(h-100*s)/2;
+  x.translate(ox,oy);x.scale(s,s);
+  const g=x.createRadialGradient(50,48,2,50,48,60);g.addColorStop(0,'#fff');g.addColorStop(1,'#000');
+  x.fillStyle='#777';x.beginPath();x.moveTo(50,52);x.lineTo(92,70);x.lineTo(50,88);x.lineTo(8,70);x.closePath();x.fill();
+  x.fillStyle='#bbb';x.beginPath();x.moveTo(50,46);x.lineTo(92,64);x.lineTo(50,82);x.lineTo(8,64);x.closePath();x.fill();
+  x.fillStyle='#fff';x.beginPath();x.moveTo(50,6);x.lineTo(55.5,26.5);x.lineTo(76,32);x.lineTo(55.5,37.5);x.lineTo(50,58);x.lineTo(44.5,37.5);x.lineTo(24,32);x.lineTo(44.5,26.5);x.closePath();x.fill();
+  x.setTransform(1,0,0,1,0,0);
+  const img=x.getImageData(0,0,w,h).data;const v=new Float32Array(w*h);
+  for(let i=0;i<w*h;i++)v[i]=img[i*4]/255;
+  // soften
+  const out=new Float32Array(w*h),r=3;
+  for(let y=0;y<h;y++)for(let xx=0;xx<w;xx++){let a=0,n=0;for(let k=-r;k<=r;k++){const X=xx+k;if(X>=0&&X<w){a+=v[y*w+X];n++}}out[y*w+xx]=a/n}
+  return out}
+function engrave(cv){
+  const x=cv.getContext('2d');let W,H,M,mw,mh,t=0;
+  function size(){const r=cv.getBoundingClientRect();const d=Math.min(devicePixelRatio||1,2);W=cv.width=r.width*d;H=cv.height=r.height*d;mw=Math.round(r.width/2);mh=Math.round(r.height/2);M=markMask(mw,mh)}
+  function draw(){
+    x.clearRect(0,0,W,H);
+    const gap=Math.max(5,H/150),amp=gap*2.4;
+    // guilloche rings behind
+    x.lineWidth=1;
+    for(let k=0;k<26;k++){x.beginPath();const R=H*(.18+k*.018);for(let a=0;a<=6.29;a+=.02){const rr=R+Math.sin(a*12+k*.6+t*.01)*H*.006;const px=W*.56+Math.cos(a)*rr,py=H*.5+Math.sin(a)*rr;a?x.lineTo(px,py):x.moveTo(px,py)}x.strokeStyle='rgba(76,130,255,'+(.05+.02*(k%3))+')';x.stroke()}
+    // displaced lines
+    for(let y=0;y<H;y+=gap){
+      x.beginPath();
+      for(let xx=0;xx<=W;xx+=3){
+        const mx=Math.min(mw-1,(xx/W*mw)|0),my=Math.min(mh-1,(y/H*mh)|0);const v=M[my*mw+mx];
+        const wave=Math.sin(xx*.012+y*.03+t*.02)*gap*.25;
+        const py=y-v*amp+wave;xx?x.lineTo(xx,py):x.moveTo(xx,py)}
+      const my=Math.min(mh-1,(y/H*mh)|0);
+      x.strokeStyle='rgba(120,160,255,.42)';x.lineWidth=Math.max(1,gap*.22);x.stroke();
+    }
+    // bright pass on the mark
+    x.globalCompositeOperation='lighter';
+    for(let y=0;y<H;y+=gap){x.beginPath();let on=false;
+      for(let xx=0;xx<=W;xx+=3){const mx=Math.min(mw-1,(xx/W*mw)|0),my=Math.min(mh-1,(y/H*mh)|0);const v=M[my*mw+mx];
+        const py=y-v*amp+Math.sin(xx*.012+y*.03+t*.02)*gap*.25;
+        if(v>.35){on?x.lineTo(xx,py):x.moveTo(xx,py);on=true}else on=false}
+      x.strokeStyle='rgba(201,218,248,.55)';x.lineWidth=Math.max(1,gap*.3);x.stroke()}
+    x.globalCompositeOperation='source-over';
+    t++;if(!RM)setTimeout(()=>requestAnimationFrame(draw),50)}
+  size();addEventListener('resize',size);draw()}
+engrave(document.getElementById('engrave'));
+
+/* Seal: banknote-style rosette for the token section */
+const sc=document.getElementById('seal');
+if(sc){const x=sc.getContext('2d');let t=0;
+  function size(){const r=sc.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);sc.width=r.width*d;sc.height=r.height*d}
+  function draw(){const W=sc.width,H=sc.height,cx=W/2,cy=H/2,R=W*.46;x.clearRect(0,0,W,H);x.lineWidth=1;
+    for(let k=0;k<44;k++){x.beginPath();for(let a=0;a<=6.29;a+=.01){const rr=R*(.3+k*.016)+Math.sin(a*9+k*.35+t*.01)*R*.035+Math.cos(a*14-k*.2)*R*.012;const px=cx+Math.cos(a)*rr,py=cy+Math.sin(a)*rr;a?x.lineTo(px,py):x.moveTo(px,py)}
+      x.strokeStyle=k%5===0?'rgba(201,218,248,.5)':'rgba(76,130,255,.32)';x.stroke()}
+    x.fillStyle='#06080D';x.beginPath();x.arc(cx,cy,R*.27,0,6.29);x.fill();
+    x.strokeStyle='rgba(201,218,248,.6)';x.lineWidth=2;x.beginPath();x.arc(cx,cy,R*.27,0,6.29);x.stroke();
+    x.fillStyle='#E9EEF9';x.font='800 '+(R*.17)+'px Archivo, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('$VERM',cx,cy);
+    x.font='500 '+(R*.045)+'px "JetBrains Mono", monospace';x.fillStyle='rgba(201,218,248,.75)';x.fillText('VERMORA',cx,cy+R*.13);
+    t++;if(!RM)setTimeout(()=>requestAnimationFrame(draw),60)}
+  size();addEventListener('resize',size);draw()}
+})();
+</script>
+<script src="js/site.js"></script>
+<script>(function(){var VM=window.VM||{};var b=document.querySelector("[data-copy-ca]");if(b){if(!VM.ca)b.hidden=true;b.onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(VM.ca).then(function(){b.textContent="Copied"})}}document.querySelectorAll(".card").forEach(function(c){c.href="/app?q="+encodeURIComponent(c.querySelector("p").textContent)});(function(){var f=function(n){return Number(n).toLocaleString("en-US")};document.querySelectorAll("[data-v=hold]").forEach(function(e){e.textContent=VM.holderDaily||100});document.querySelectorAll("[data-v=free]").forEach(function(e){e.textContent=VM.freeDaily||25});document.querySelectorAll("[data-v=min]").forEach(function(e){e.textContent=f(VM.holderMin||1000000)});var p=document.getElementById("hpons");if(p&&VM.ca){p.href="https://ponsfamily.com/launchpad/"+VM.ca;p.target="_blank";p.rel="noopener"}})();document.querySelectorAll(".tbl .go").forEach(function(g){g.innerHTML='<a href="/app">Build ↗</a>'})})();</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+/* Engraved theme overrides for inner pages */
+:root{--paper:#06080D;--paper-2:#0A0F1C;--paper-3:#101729;--line:rgba(130,165,255,.14);--card:rgba(130,165,255,.04);
+  --cond:"Archivo",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+body{background:#06080D}
+.display,.h2,h1.display,h2.h2{font-family:var(--cond);font-stretch:72%;font-weight:800;text-transform:uppercase;letter-spacing:-.005em;line-height:.95}
+.grad{background:none!important;-webkit-text-fill-color:currentColor!important;color:var(--ink)}
+.btn{border-radius:3px!important;font:600 12.5px/1 var(--mono)!important;letter-spacing:.12em;text-transform:uppercase;padding:14px 18px}
+.btn.solid{background:#2F5FD0!important;border-color:#4C82FF!important;color:#fff!important;box-shadow:none!important}
+.btn.white{background:#2F5FD0!important;color:#fff!important;border-color:#4C82FF!important}
+.kicker{border-radius:3px!important;font:500 11.5px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.card,.tile,.qa,.tbl,.box{border-radius:3px!important}
+.bar{background:rgba(6,8,13,.86)!important;border-bottom:1px solid var(--line)}
+.aurora{opacity:.35}

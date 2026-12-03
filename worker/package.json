@@ -1,0 +1,22 @@
+{
+  "name": "vermora-worker",
+  "version": "1.1.0",
+  "description": "Vermora: one Cloudflare Worker for the website, wallet sign-in, free AI quota, holder access and live links",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs && wrangler dev",
+    "deploy": "node build.mjs && wrangler deploy"
+  },
+  "author": "Vermora",
+  "license": "MIT",
+  "dependencies": {
+    "@noble/hashes": "^1.8.0",
+    "@noble/secp256k1": "^2.3.0",
+    "esbuild": "^0.28.2"
+  },
+  "devDependencies": {
+    "wrangler": "^4.164.0"
+  },
+  "private": true,
+  "type": "module"
+}

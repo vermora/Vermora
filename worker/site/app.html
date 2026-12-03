@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>App — Vermora</title><meta property="og:type" content="website"><meta property="og:site_name" content="Vermora"><meta property="og:url" content="https://vermora.xyz/"><meta property="og:title" content="App — Vermora"><meta property="og:description" content="Vermora is an AI agent that turns one sentence into a live website. Free every day, wallet sign-in, no setup."><meta property="og:image" content="https://vermora.xyz/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@Vermora_ai"><meta name="twitter:creator" content="@Vermora_ai"><meta name="twitter:title" content="App — Vermora"><meta name="twitter:description" content="Vermora is an AI agent that turns one sentence into a live website. Free every day, wallet sign-in, no setup."><meta name="twitter:image" content="https://vermora.xyz/og.jpg"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,500..800&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css"><link rel="stylesheet" href="css/console.css">
+<link rel="stylesheet" href="css/engraved.css">
+</head>
+<body class="console appbody">
+<header class="cbar"><div class="row">
+  <a class="logo" href="/"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="vmg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9DAF8"/><stop offset="1" stop-color="#4776C7"/></linearGradient></defs><path d="M50 52 L92 70 L50 88 L8 70 Z" fill="#3F67AC"/><path d="M50 46 L92 64 L50 82 L8 64 Z" fill="url(#vmg)"/><path d="M50 6 L55.5 26.5 L76 32 L55.5 37.5 L50 58 L44.5 37.5 L24 32 L44.5 26.5 Z" fill="url(#vmg)"/></svg>Vermora</a>
+  <nav><a href="/app" class="on">App</a><a href="/dashboard">Dashboard</a><a href="/docs">Guide</a></nav>
+  <span class="sp"></span>
+  <a class="bal" href="/dashboard" style="text-decoration:none"><span id="ballab">Credit</span> <b id="bal">…</b></a>
+  <div class="who"><i></i><span id="who">…</span></div>
+</div></header>
+<div class="appg nopv" id="grid">
+  <aside class="side">
+    <button class="new" id="new">＋ New session</button>
+    <h6>SESSIONS</h6>
+    <div class="ls" id="chats"></div>
+  </aside>
+  <section class="chatc">
+    <div class="chathead">
+      <select id="model" aria-label="Model"></select>
+      <span class="sp"></span>
+      <span class="mono" id="cost" style="opacity:.6;font-size:11px"></span>
+      <button class="pv" id="keybtn">My key</button><button class="pv" id="pvbtn">Preview</button>
+    </div>
+    <div class="feedc" id="feedwrap"><div class="inner" id="feed"></div></div>
+    <div class="compc">
+      <div class="box2"><textarea id="inp" rows="1" placeholder="Ask Vermora to build something…"></textarea><button class="send" id="send" aria-label="Send"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 12V2M2.5 6.5 7 2l4.5 4.5" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></button></div>
+      <div class="meta2"><span>Enter to send · Shift+Enter for a new line</span><span id="proj"></span></div>
+    </div>
+  </section>
+  <section class="prev">
+    <div class="pbar"><a id="plink" target="_blank" rel="noopener"></a><button id="reload">Reload</button><button id="pclose">Close</button></div>
+    <div class="tabs"><button class="on" data-t="pv">Preview</button><button data-t="fl">Files</button></div>
+    <iframe id="frame" title="Live preview" sandbox="allow-scripts allow-forms allow-popups allow-modals"></iframe>
+    <div class="files" id="files"></div>
+  </section>
+</div>
+<div class="gate" id="keym"><div class="gbox" style="max-width:440px;text-align:left"><h3>Use your own key</h3>
+<p>Paste an OpenRouter API key. It stays in this browser only and is sent straight to OpenRouter, never to this site.</p>
+<p style="font-size:12px">Models ending in <b>:free</b> cost $0 (OpenRouter allows about 50 free requests a day per account). Create a key at <a href="https://openrouter.ai/keys" target="_blank" rel="noopener" style="color:var(--soft)">openrouter.ai/keys</a>.</p>
+<div class="field"><input id="orkey" placeholder="sk-or-v1-…" type="password" style="background:rgba(236,243,255,.06);border:1px solid var(--line);color:var(--fg)"></div>
+<p class="note" id="knote"></p>
+<div style="display:flex;gap:8px;margin-top:10px"><button class="cbtn" id="ksave">Save key</button><button class="cbtn ghost" style="color:var(--fg)" id="kdel">Remove key</button><button class="cbtn ghost" style="color:var(--fg);margin-left:auto" id="kclose">Close</button></div></div></div>
+<div class="gate" id="gate"><div class="gbox"><h3>Top up to continue</h3><p id="gatemsg">Your credit is used up. Add ETH from the dashboard and come straight back.</p><a class="cbtn" href="/dashboard" style="text-decoration:none;display:inline-block">Go to dashboard</a> <button class="cbtn ghost" style="color:var(--fg)" onclick="this.closest('.gate').classList.remove('on')">Close</button></div></div>
+<script src="js/wallet.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

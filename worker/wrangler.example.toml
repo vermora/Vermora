@@ -1,0 +1,34 @@
+# Copy this file to wrangler.toml and fill in your own values.
+# wrangler.toml is ignored by git, so your IDs never end up in the repo.
+
+name = "vermora"
+main = "dist/worker.js"
+compatibility_date = "2025-09-01"
+
+# D1 database: create it with `npx wrangler d1 create vermora`
+# and paste the database_id it prints. Tables are created on first request.
+[[d1_databases]]
+binding = "DB"
+database_name = "vermora"
+database_id = "YOUR_D1_DATABASE_ID"
+
+# Workers AI powers the free daily quota (model "vermora/free").
+[ai]
+binding = "AI"
+
+[vars]
+SITE_NAME = "Vermora"
+FREE_DAILY = "25"            # free requests per wallet per day
+HOLDER_MIN = "1000000"       # tokens a wallet must hold to count as a holder
+HOLDER_DAILY = "100"         # daily requests for holders
+TOKEN_CA = ""                # token contract address; empty hides all token UI
+TOKEN_SYMBOL = "VERM"
+X_URL = "https://x.com/Vermora_ai"
+TELEGRAM_URL = ""
+GITHUB_URL = ""
+DOWNLOAD_WIN_URL = ""        # link to the Windows app download
+
+# Optional paid mode. Set these as secrets, not vars:
+#   npx wrangler secret put OPENROUTER_API_KEY
+#   npx wrangler secret put TREASURY_ADDRESS
+# Both must be set to turn on ETH credit top-ups and OpenRouter models.

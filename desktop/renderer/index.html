@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https: http:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: https:; script-src 'self'">
+<title>Vermora</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="vmg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9DAF8"/><stop offset="1" stop-color="#4776C7"/></linearGradient></defs><path d="M50 52 L92 70 L50 88 L8 70 Z" fill="#3F67AC"/><path d="M50 46 L92 64 L50 82 L8 64 Z" fill="url(#vmg)"/><path d="M50 6 L55.5 26.5 L76 32 L55.5 37.5 L50 58 L44.5 37.5 L24 32 L44.5 26.5 Z" fill="url(#vmg)"/></svg>Vermora</div>
+  <button class="folder" id="folder" title="Open a folder"><svg viewBox="0 0 16 16"><path d="M1 3h5l1.5 1.5H15V13H1z" fill="none" stroke="currentColor"/></svg><span id="fpath">Open a folder…</span></button>
+  <span class="sp"></span>
+  <span class="badge" id="badge">…</span>
+  <button class="tb" id="setbtn">Settings</button>
+</header>
+<div class="grid">
+  <aside class="side">
+    <button class="new" id="new">＋ New session</button>
+    <h6>SESSIONS</h6>
+    <div class="ls" id="sess"></div>
+    <div class="foot"><button id="openmem">Memory file</button><button id="openfolder">Show folder</button></div>
+  </aside>
+  <main class="chat">
+    <div class="head"><select id="model" aria-label="Model"></select><span class="sp"></span><span class="mono dim" id="cost"></span></div>
+    <div class="feed" id="feedwrap"><div class="inner" id="feed"></div></div>
+    <div class="comp">
+      <div class="box"><textarea id="inp" rows="1" placeholder="Ask Vermora to do something in this folder…"></textarea><button class="send" id="send" aria-label="Send">↑</button></div>
+      <div class="meta"><div class="modes"><button data-m="ask" class="on">Ask first</button><button data-m="auto">Auto</button></div><span id="wsinfo"></span></div>
+    </div>
+  </main>
+</div>
+
+<div class="modal" id="settings">
+  <div class="mbox">
+    <h2>Settings</h2>
+    <p class="dim" id="firstrun" hidden>Welcome. Connect Vermora to a model to get started.</p>
+    <div class="radio">
+      <label><input type="radio" name="mode" value="vermora"> <b>Vermora account</b><span>Uses your free daily quota. Create a key in your dashboard.</span></label>
+      <label><input type="radio" name="mode" value="openrouter"> <b>My own OpenRouter key</b><span>Free models at $0, or any model you fund on OpenRouter.</span></label>
+    </div>
+    <div id="vfields">
+      <label class="f">Vermora site address<input id="base" placeholder="https://your-vermora-site.workers.dev"></label>
+      <label class="f">API key<input id="key" placeholder="vm_…" type="password"></label>
+    </div>
+    <div id="ofields" hidden>
+      <label class="f">OpenRouter API key<input id="orkey" placeholder="sk-or-…" type="password"></label>
+    </div>
+    <p class="note" id="snote"></p>
+    <div class="row"><button class="btn" id="test">Test connection</button><span class="sp"></span><button class="btn ghost" id="sclose">Close</button><button class="btn solid" id="ssave">Save</button></div>
+    <p class="dim small">Memory: <span class="mono" id="mempath"></span> · Version <span id="ver"></span></p>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

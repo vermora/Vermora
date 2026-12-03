@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>$VERM — how the token works · Vermora</title><meta property="og:type" content="website"><meta property="og:site_name" content="Vermora"><meta property="og:url" content="https://vermora.xyz/"><meta property="og:title" content="$VERM — how the token works · Vermora"><meta property="og:description" content="Vermora is an AI agent that turns one sentence into a live website. Free every day, wallet sign-in, no setup."><meta property="og:image" content="https://vermora.xyz/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@Vermora_ai"><meta name="twitter:creator" content="@Vermora_ai"><meta name="twitter:title" content="$VERM — how the token works · Vermora"><meta name="twitter:description" content="Vermora is an AI agent that turns one sentence into a live website. Free every day, wallet sign-in, no setup."><meta name="twitter:image" content="https://vermora.xyz/og.jpg"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,500..800&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/engraved.css">
+<style>
+.tk-hero{padding:clamp(40px,6vw,88px) 0 clamp(80px,9vw,140px)}
+.tk-hero .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(32px,5vw,80px);align-items:center}
+.tk-hero h1{margin-bottom:28px}
+.tk-hero .lead{margin-bottom:30px}
+.cafield{display:flex;align-items:center;gap:12px;background:var(--paper-2);border-radius:999px;padding:8px 8px 8px 20px;max-width:520px;font-size:15px}
+.cafield b{font-weight:650}
+.cafield span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink-2);font-family:var(--mono);font-size:13.5px}
+.cafield button{background:var(--pri);color:var(--fg);font-weight:600;padding:10px 18px;border-radius:999px}
+.loop{width:100%;height:auto}
+.loop text{font-family:var(--sans)}
+.three .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,64px)}
+.three .hd{grid-column:1/-1;margin-bottom:12px}
+.three .big{font-weight:700;font-size:clamp(84px,10vw,150px);line-height:.85;letter-spacing:-.05em;color:var(--soft);margin-bottom:22px}
+.three h3{font-size:26px;font-weight:650;letter-spacing:-.02em;margin-bottom:10px}
+.three p{color:rgba(237,243,252,.8)}
+.supply .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px)}
+.supply h2{margin-bottom:24px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:28px 40px;margin-top:34px}
+.stats b{display:block;font-weight:680;font-size:clamp(30px,3.2vw,44px);letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums}
+.stats span{color:var(--ink-2);font-size:15px}
+ol.path{list-style:none;display:grid;gap:12px;counter-reset:none}
+ol.path li{background:var(--paper);border-radius:18px;padding:24px 26px;display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:baseline}
+ol.path b{font-size:24px;font-weight:650;letter-spacing:-.02em}
+.flowt{margin-top:56px}
+.flowt h3{font-size:24px;font-weight:650;margin-bottom:16px}
+.launch .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(32px,6vw,96px);align-items:start}
+.launch h2{margin-bottom:22px}
+.kv{display:grid;gap:10px}
+.kv div{background:rgba(237,243,252,.1);border-radius:16px;padding:18px 22px;display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap}
+.kv span{color:rgba(237,243,252,.75)}
+.kv b{font-weight:650;font-size:19px}
+.launch .cafield{background:rgba(237,243,252,.12);margin-top:26px}
+.launch .cafield span{color:rgba(237,243,252,.85)}
+.launch .cafield button{background:var(--fg);color:var(--pri)}
+.record .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px)}
+.record h2{margin-bottom:22px}
+.know ul{list-style:none;display:grid;gap:14px;max-width:46em;margin-top:24px}
+.know li{display:grid;grid-template-columns:28px 1fr;font-size:17px}
+.know li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--pri);margin-top:9px}
+.know .credit{color:var(--ink-2);font-size:15px}
+@media(max-width:980px){.tk-hero .wrap,.three .wrap,.supply .wrap,.launch .wrap,.record .wrap{grid-template-columns:1fr}ol.path li{grid-template-columns:1fr;gap:6px}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Vermora home"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="vmg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9DAF8"/><stop offset="1" stop-color="#4776C7"/></linearGradient></defs><path d="M50 52 L92 70 L50 88 L8 70 Z" fill="#3F67AC"/><path d="M50 46 L92 64 L50 82 L8 64 Z" fill="url(#vmg)"/><path d="M50 6 L55.5 26.5 L76 32 L55.5 37.5 L50 58 L44.5 37.5 L24 32 L44.5 26.5 Z" fill="url(#vmg)"/></svg>Vermora</a>
+    <nav aria-label="Main"><a href="/#how">How it works</a><a href="/#features">Features</a><a href="/price">Models</a><a href="/tokenomics" aria-current="page" style="color:var(--ink)">Token</a><a href="/docs">Docs</a><a href="/login" data-auth>Sign in</a></nav>
+    <a class="btn white" href="/app">Launch app</a>
+  </div>
+</header>
+
+<main class="tk2">
+<style>
+.tk2{--l:rgba(130,165,255,.16)}
+.tk2 [hidden]{display:none!important}
+.tk2 .w{width:min(1100px,100% - 48px);margin-inline:auto}
+.tk2 section{padding:clamp(64px,8vw,104px) 0;border-bottom:1px solid var(--l)}
+.tk2 .mono{font:500 11.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#4C82FF}
+.tk2 h1{font:800 clamp(48px,7vw,96px)/.92 var(--cond);font-stretch:72%;text-transform:uppercase;margin:16px 0 0}
+.tk2 h2{font:800 clamp(30px,3.6vw,46px)/.98 var(--cond);font-stretch:78%;text-transform:uppercase;margin:12px 0 0}
+.tk2 p{color:var(--ink-2);font-size:17px;line-height:1.6;max-width:62ch}
+.tk2 .ca{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:26px;border:1px solid var(--l);padding:12px 14px;border-radius:3px;background:rgba(10,15,28,.7);max-width:720px}
+.tk2 .ca code{font:500 14px var(--mono);color:var(--ink);word-break:break-all;flex:1;min-width:200px}
+.tk2 .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.tk2 .grid3{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--l);border-radius:3px;margin-top:30px}
+.tk2 .grid3>div{padding:24px;border-left:1px solid var(--l)}.tk2 .grid3>div:first-child{border-left:0}
+.tk2 .grid3 b{display:block;font:800 44px/.95 var(--cond);font-stretch:75%;color:var(--ink)}
+.tk2 .grid3 span{display:block;margin-top:10px;color:var(--ink-2);font-size:15px;line-height:1.5}
+.tk2 .hold{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:start}
+.tk2 .card{border:1px solid var(--l);border-radius:3px;background:rgba(10,15,28,.7);padding:26px}
+.tk2 .tier{display:grid;grid-template-columns:1fr auto;gap:8px 20px;font-size:16px}
+.tk2 .tier b{font:600 16px var(--mono);color:var(--ink);text-align:right}
+.tk2 .tier .hi{color:#4C82FF}
+.tk2 .pill{display:inline-block;margin-left:8px;padding:3px 8px;border:1px solid var(--l);border-radius:3px;font:500 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.tk2 .pill.live{color:#7fe3a0;border-color:rgba(127,227,160,.4)}
+.tk2 ol{color:var(--ink-2);font-size:16px;line-height:1.7;padding-left:20px}
+.tk2 ul.plain{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
+.tk2 ul.plain li{border:1px solid var(--l);border-radius:3px;padding:16px 18px;color:var(--ink-2)}
+.tk2 ul.plain b{color:var(--ink)}
+@media (max-width:860px){.tk2 .grid3,.tk2 .hold{grid-template-columns:1fr}.tk2 .grid3>div{border-left:0;border-top:1px solid var(--l)}.tk2 .grid3>div:first-child{border-top:0}}
+</style>
+
+<section aria-labelledby="h-tk">
+  <div class="w">
+    <span class="mono">$VERM</span>
+    <h1 id="h-tk">The token behind Vermora.</h1>
+    <p>$VERM is Vermora's token on Robinhood Chain, launched on Pons. Holding it gives you more of the product today: a bigger free quota for the AI agent, checked straight from your wallet.</p>
+    <div class="ca"><span class="mono">Contract</span><code id="tkca">Published at launch</code><button class="btn" id="tkcopy" hidden>Copy</button></div>
+    <div class="btns"><a class="btn solid" id="tkpons" href="#" hidden>Buy on Pons ↗</a><a class="btn" id="tkexp" href="#" hidden>Explorer ↗</a><a class="btn" href="/app">Try Vermora free</a></div>
+  </div>
+</section>
+
+<section aria-labelledby="h-hold">
+  <div class="w hold">
+    <div>
+      <span class="mono">Holder access <span class="pill" id="tkstate">Turns on at launch</span></span>
+      <h2 id="h-hold">Hold $VERM. Build more every day.</h2>
+      <p>Every wallet gets free agent requests each day. Wallets holding enough $VERM get a larger daily quota, with nothing to stake, claim or sign beyond the normal sign-in.</p>
+      <ol>
+        <li>Hold $VERM in the wallet you sign in with.</li>
+        <li>Vermora reads your balance on Robinhood Chain. It is checked again every 10 minutes.</li>
+        <li>If you hold enough, your daily quota goes up. Sell below the line and it goes back to the standard quota.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <div class="tier">
+        <span>Every wallet</span><b><span data-v="free">25</span> requests / day</b>
+        <span>Holding <span data-v="min">1,000,000</span> $VERM or more</span><b class="hi"><span data-v="hold">100</span> requests / day</b>
+        <span>Resets</span><b>00:00 UTC</b>
+        <span>Staking or claiming</span><b>None</b>
+      </div>
+      <p style="font-size:14px;margin:18px 0 0">Your status shows in the dashboard as "Free today · Holder".</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-facts">
+  <div class="w">
+    <span class="mono">Launch facts</span>
+    <h2 id="h-facts">How $VERM launches.</h2>
+    <div class="grid3">
+      <div><b>Fixed</b><span>Supply is set once at launch on Pons.</span></div>
+      <div><b>Pons</b><span>Launched on a bonding curve that anyone can buy into from the first block.</span></div>
+      <div><b>Robinhood</b><span>Lives on Robinhood Chain. Sign in and hold with any EVM wallet.</span></div>
+    </div>
+    <p style="margin-top:22px">When the bonding curve fills, $VERM graduates to a DEX pool and trades there. Supply, holders and trades are public on Pons and on the explorer.</p>
+  </div>
+</section>
+
+<section aria-labelledby="h-plan">
+  <div class="w">
+    <span class="mono">Planned <span class="pill">Not live yet</span></span>
+    <h2 id="h-plan">What we want to add next.</h2>
+    <p>These are plans, not promises. Each one moves to the live section above only when it actually works.</p>
+    <ul class="plain">
+      <li><b>Pay with $VERM.</b> Use the token for paid models inside Vermora.</li>
+      <li><b>More holder perks.</b> More live projects and custom domains for holders.</li>
+      <li><b>Public usage numbers.</b> Sites built and requests served, shown live.</li>
+    </ul>
+  </div>
+</section>
+
+<section aria-labelledby="h-know" style="border-bottom:0">
+  <div class="w">
+    <span class="mono">Before you buy</span>
+    <h2 id="h-know">Read this first.</h2>
+    <p>$VERM is a utility token for a young product. Its price can go to zero. Nothing on this page is financial advice, and the only benefit holding it gives today is the larger daily quota described above. Always check the contract address on this page or on our X account before you buy.</p>
+  </div>
+</section>
+<script>
+(function(){var V=window.VM||{};var f=function(n){return Number(n).toLocaleString('en-US')};
+document.querySelectorAll('[data-v="free"]').forEach(function(e){e.textContent=V.freeDaily||25});
+document.querySelectorAll('[data-v="min"]').forEach(function(e){e.textContent=f(V.holderMin||1000000)});
+document.querySelectorAll('[data-v="hold"]').forEach(function(e){e.textContent=V.holderDaily||100});
+if(V.ca){document.getElementById('tkca').textContent=V.ca;var c=document.getElementById('tkcopy');c.hidden=false;c.onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(V.ca).then(function(){c.textContent='Copied'})};
+var p=document.getElementById('tkpons');p.href='https://ponsfamily.com/launchpad/'+V.ca;p.target='_blank';p.rel='noopener';p.hidden=false;
+var x=document.getElementById('tkexp');x.href=(V.explorer||'https://robinhoodchain.blockscout.com')+'/token/'+V.ca;x.target='_blank';x.rel='noopener';x.hidden=false;
+var st=document.getElementById('tkstate');st.textContent='Live';st.className='pill live'}})();
+</script>
+</main>
+
+<footer class="foot" style="padding:48px 0 40px">
+  <div class="wrap fbot"><a class="logo" href="/" style="color:var(--fg)"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="vmg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9DAF8"/><stop offset="1" stop-color="#4776C7"/></linearGradient></defs><path d="M50 52 L92 70 L50 88 L8 70 Z" fill="#3F67AC"/><path d="M50 46 L92 64 L50 82 L8 64 Z" fill="url(#vmg)"/><path d="M50 6 L55.5 26.5 L76 32 L55.5 37.5 L50 58 L44.5 37.5 L24 32 L44.5 26.5 Z" fill="url(#vmg)"/></svg>Vermora</a><span><a href="/app">Web app</a> · <a href="/price">Models</a> · <a href="/docs">Guide</a> · © 2026</span></div>
+</footer>
+<script src="js/site.js"></script>
+<script>
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,to=+el.dataset.count,t0=performance.now();co.unobserve(el);const f=n=>{const k=Math.min(1,(n-t0)/1400),v=to*(1-Math.pow(1-k,4));el.textContent=fmt(v);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.6});
+document.querySelectorAll('[data-count]').forEach(el=>co.observe(el));
+</script>
+</body>
+</html>

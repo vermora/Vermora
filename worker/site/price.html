@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Model prices — Vermora</title><meta property="og:type" content="website"><meta property="og:site_name" content="Vermora"><meta property="og:url" content="https://vermora.xyz/"><meta property="og:title" content="Model prices — Vermora"><meta property="og:description" content="Vermora is an AI agent that turns one sentence into a live website. Free every day, wallet sign-in, no setup."><meta property="og:image" content="https://vermora.xyz/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@Vermora_ai"><meta name="twitter:creator" content="@Vermora_ai"><meta name="twitter:title" content="Model prices — Vermora"><meta name="twitter:description" content="Vermora is an AI agent that turns one sentence into a live website. Free every day, wallet sign-in, no setup."><meta name="twitter:image" content="https://vermora.xyz/og.jpg"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,500..800&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/engraved.css">
+<style>
+body{background:var(--paper);color:var(--ink)}
+.nw{width:min(780px,100% - 48px);margin-inline:auto}
+.sec{padding:40px 0 90px}
+.sec+.sec{border-top:1px dotted var(--line-ink);padding-top:70px}
+.h2{margin-bottom:26px}
+.intro{max-width:560px;font-size:18px;opacity:.85;margin-bottom:34px}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:14px;flex-wrap:wrap}
+.search{border:1px solid var(--line-ink);background:rgba(226,237,255,.05);padding:9px 14px;font:400 15px var(--sans);color:var(--ink);width:260px;outline:none}
+.search:focus{border-color:var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{font:600 13px var(--sans);border:1px solid var(--line-ink);padding:6px 9px}
+.chips button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}.chips button{border-radius:999px}.search{border-radius:999px}
+.tbl td b{font-weight:500}
+.tbl tr{transition:background .2s}
+.tbl tbody tr:hover{background:rgba(var(--pri-rgb),.06)}
+.badge{font:600 13px var(--sans);border:1px solid var(--line-ink);padding:1px 5px;margin-left:6px;}
+.note{font:600 13px var(--sans);opacity:.6;margin-top:14px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:34px 0 50px}
+.facts div{background:var(--paper-2);border-radius:16px;padding:18px 20px}
+.facts b{font:300 20px var(--cond);display:block;margin-bottom:6px}
+.facts p{font-size:12.5px;opacity:.85}
+h4.k{font:400 9.5px var(--mono);letter-spacing:.22em;opacity:.7;margin:40px 0 10px;font-weight:400}
+.fn{font-size:12px;opacity:.75;margin-top:14px;max-width:560px}
+ul.good{list-style:none;display:grid;gap:8px;font-size:13px;max-width:600px}
+ul.good li::before{content:"–";margin-right:8px;opacity:.6}
+.calc{border:1px solid var(--line-ink);padding:18px;margin-top:40px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;align-items:end;background:var(--card);border-radius:16px}
+.calc label{font:600 13px var(--sans);opacity:.7;display:block;margin-bottom:6px}
+.calc select,.calc input{width:100%;font:400 13px var(--sans);padding:8px;border:1px solid var(--line-ink);background:var(--paper);color:var(--ink)}
+.calc output{font:200 44px/1 var(--cond)}
+@media(max-width:700px){.facts,.calc{grid-template-columns:1fr}.tbl .hm{display:none}}
+</style>
+</head>
+<body>
+<header class="subtop"><div class="nw" style="display:flex;justify-content:space-between;align-items:center"><a class="logo" href="index.html"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="vmg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9DAF8"/><stop offset="1" stop-color="#4776C7"/></linearGradient></defs><path d="M50 52 L92 70 L50 88 L8 70 Z" fill="#3F67AC"/><path d="M50 46 L92 64 L50 82 L8 64 Z" fill="url(#vmg)"/><path d="M50 6 L55.5 26.5 L76 32 L55.5 37.5 L50 58 L44.5 37.5 L24 32 L44.5 26.5 Z" fill="url(#vmg)"/></svg>Vermora</a><a class="subtop back" style="padding:0" href="/app">Open app →</a></div></header>
+<main>
+<section class="sec"><div class="nw">
+  <span class="eyebrow">Pricing</span>
+  <h1 class="h2 split">Every model,<br>one price list.</h1>
+  <p class="intro rv">Every model you can use with your own OpenRouter key, with live prices per million tokens. Models at $0.00 are free. Vermora Free needs no key at all.</p>
+  <div class="tools rv"><div class="chips" id="chips"><button class="on" data-f="all">All</button><button data-f="free">Free</button><button data-f="chat">Chat</button><button data-f="reason">Reasoning</button><button data-f="code">Code</button><button data-f="vision">Vision</button></div><input class="search" id="q" placeholder="Search models or makers" aria-label="Search models"></div>
+  <table class="tbl rv"><thead><tr><th>Model</th><th class="hm">Maker</th><th class="n">Input / 1M</th><th class="n">Output / 1M</th><th class="n hm">Context</th></tr></thead><tbody id="rows"></tbody></table>
+  <p class="note" id="cnt"></p>
+</div></section>
+
+<section class="sec"><div class="nw">
+  <span class="eyebrow">Free</span>
+  <h2 class="h2 split">Free every day.<br>Your key for more.</h2>
+  <p class="intro rv">Every wallet gets free agent requests each day on Vermora Free, an open model hosted by Cloudflare. Want more, or a stronger model? Add your own OpenRouter key in the app: models marked $0.00 above are free, and anything else is billed by OpenRouter to you directly.</p>
+  <div class="facts">
+    <div class="rv"><b>Daily quota</b><p>Resets every day at 00:00 UTC. Your dashboard shows how many are left.</p></div>
+    <div class="rv d1"><b>Your key, your browser</b><p>Your OpenRouter key never touches this site's servers; calls go straight to OpenRouter.</p></div>
+    <div class="rv d2"><b>Live links included</b><p>Sites the agent builds stay online for free.</p></div>
+  </div>
+</div></section>
+</main>
+<footer class="foot" style="padding:40px 0"><div class="nw fbot" style="border:0;padding:0"><span>© 2026 VERMORA</span><span><a href="index.html" style="text-decoration:none">Home</a> · <a href="tokenomics.html" style="text-decoration:none">Tokenomics</a> · <a href="docs.html" style="text-decoration:none">Guide</a></span></div></footer>
+<script src="js/site.js"></script>
+<script>
+let M=[];const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));const rows=document.getElementById('rows'),q=document.getElementById('q');let f='all';
+const $=n=>'$'+n.toFixed(2);
+const kind=m=>{const s=(m.id+' '+m.name).toLowerCase();return /vision|vl\b|-vl|image/.test(s)?'vision':/coder|code|devstral|codestral/.test(s)?'code':/reason|think|r1|o\d|pro\b|opus/.test(s)?'reason':'chat'};
+function render(){const s=q.value.toLowerCase();const list=M.filter(m=>(f==='all'||(f==='free'?(m.input===0&&m.output===0):kind(m)===f))&&(m.id+m.name).toLowerCase().includes(s));rows.innerHTML=list.slice(0,300).map(m=>`<tr><td><b>${E(m.name||m.id)}</b><br><span class="mono" style="font-size:10.5px;opacity:.6">${E(m.id)}</span></td><td class="hm">${E(m.id.split('/')[0])}</td><td class="n">${m.input<0?'varies':$(m.input)}</td><td class="n">${m.output<0?'varies':$(m.output)}</td><td class="n hm">${m.context?Math.round(m.context/1000)+'K':'—'}</td></tr>`).join('')||'<tr><td colspan="5" style="opacity:.6">No model matches.</td></tr>';document.getElementById('cnt').textContent=list.length+' models · live from OpenRouter · prices when you use your own key'}
+q.addEventListener('input',render);document.querySelectorAll('#chips button').forEach(b=>b.addEventListener('click',()=>{f=b.dataset.f;document.querySelectorAll('#chips button').forEach(x=>x.classList.toggle('on',x===b));render()}));
+rows.innerHTML='<tr><td colspan="5" style="opacity:.6">Loading prices…</td></tr>';
+fetch('/api/models').then(r=>r.json()).then(d=>{M=d.models||[];render()}).catch(()=>{rows.innerHTML='<tr><td colspan="5">Prices are unavailable right now.</td></tr>'});
+</script>
+</body>
+</html>

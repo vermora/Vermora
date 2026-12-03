@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard — Vermora</title><meta property="og:type" content="website"><meta property="og:site_name" content="Vermora"><meta property="og:url" content="https://vermora.xyz/"><meta property="og:title" content="Dashboard — Vermora"><meta property="og:description" content="Vermora is an AI agent that turns one sentence into a live website. Free every day, wallet sign-in, no setup."><meta property="og:image" content="https://vermora.xyz/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@Vermora_ai"><meta name="twitter:creator" content="@Vermora_ai"><meta name="twitter:title" content="Dashboard — Vermora"><meta name="twitter:description" content="Vermora is an AI agent that turns one sentence into a live website. Free every day, wallet sign-in, no setup."><meta name="twitter:image" content="https://vermora.xyz/og.jpg"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,500..800&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css"><link rel="stylesheet" href="css/console.css">
+<link rel="stylesheet" href="css/engraved.css">
+</head>
+<body class="console">
+<header class="cbar"><div class="wrap">
+  <a class="logo" href="/"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="vmg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9DAF8"/><stop offset="1" stop-color="#4776C7"/></linearGradient></defs><path d="M50 52 L92 70 L50 88 L8 70 Z" fill="#3F67AC"/><path d="M50 46 L92 64 L50 82 L8 64 Z" fill="url(#vmg)"/><path d="M50 6 L55.5 26.5 L76 32 L55.5 37.5 L50 58 L44.5 37.5 L24 32 L44.5 26.5 Z" fill="url(#vmg)"/></svg>Vermora</a>
+  <nav><a href="/app">App</a><a href="/dashboard" class="on">Dashboard</a><a href="/docs">Guide</a></nav>
+  <span class="sp"></span>
+  <div class="bal"><span id="ballab">Credit</span> <b id="bal">…</b></div>
+  <div class="who"><i></i><span id="who">…</span></div>
+  <button class="out" id="out">Sign out</button>
+</div></header>
+<main class="cpage"><div class="wrap">
+  <span class="eyebrow">Dashboard</span>
+  <h1 class="h2">Your account</h1>
+  <div class="cards">
+    <section class="card dark span5" id="ccard">
+      <h3 id="ctitle">Credit</h3>
+      <div class="big-n" id="bal2">…</div>
+      <p class="muted" id="spent" style="margin-top:8px">&nbsp;</p>
+      <a class="cbtn" href="/app" style="display:inline-block;margin-top:18px;text-decoration:none">Open the app ▸</a>
+    </section>
+    <section class="card dark span7" id="tcard">
+      <h3>Top up with ETH <span class="mono" style="opacity:.6;letter-spacing:.05em;text-transform:none" id="px"></span></h3>
+      <p class="muted">Send ETH on Robinhood Chain from the wallet you signed in with. It's added as credit at the current ETH price.</p>
+      <div class="field"><input id="amt" type="number" min="0" step="0.001" value="0.005" aria-label="Amount in ETH"><button class="cbtn" id="pay">Top up</button></div>
+      <div class="chips2"><button data-a="0.002">0.002 ETH</button><button data-a="0.005">0.005 ETH</button><button data-a="0.01">0.01 ETH</button><button data-a="0.05">0.05 ETH</button></div>
+      <p class="note" id="tnote"></p>
+      <details style="margin-top:8px;font-size:12px;opacity:.85"><summary style="cursor:pointer">Already sent ETH? Paste the transaction hash</summary>
+        <div class="field"><input id="txh" placeholder="0x… transaction hash"><button class="cbtn ghost" id="claim">Add credit</button></div>
+        <p class="muted" style="margin-top:8px">Treasury: <span class="mono" id="tre"></span></p>
+      </details>
+    </section>
+
+    <section class="card dark span7" id="fcard" hidden>
+      <h3>Want more than the free quota?</h3>
+      <p style="font-size:13.5px;margin-bottom:10px">Add your own OpenRouter key in the app (button <b>My key</b>). It's free to create, stays in your browser, and gives you OpenRouter's free models plus any paid model you choose to fund yourself.</p>
+      <ol style="font-size:13px;padding-left:18px;display:grid;gap:4px;opacity:.9"><li>Sign up at <a href="https://openrouter.ai" target="_blank" rel="noopener" style="color:var(--soft)">openrouter.ai</a></li><li>Create a key at <a href="https://openrouter.ai/keys" target="_blank" rel="noopener" style="color:var(--soft)">openrouter.ai/keys</a></li><li>In the app, press <b>My key</b> and paste it</li></ol>
+    </section>
+    <section class="card span7">
+      <h3>Projects &amp; live links <a class="mono" href="/app" style="font-size:9.5px;color:var(--pri)">+ New in app</a></h3>
+      <div class="list" id="projects"><p class="empty">Loading…</p></div>
+    </section>
+    <section class="card span5">
+      <h3>Desktop app</h3>
+      <p style="font-size:13.5px;margin-bottom:12px">Run Vermora on your own computer: it reads and writes your files and runs commands. Sign it in with a key from below to use your free quota, or paste your own OpenRouter key into the app.</p>
+      <a class="cbtn" id="dl" href="/download/windows" style="display:inline-block;text-decoration:none">Download for Windows</a>
+      <p class="muted" style="margin-top:10px">macOS and Linux builds are coming.</p>
+    </section>
+
+    <section class="card span6">
+      <h3>API keys</h3>
+      <p class="muted">For the desktop app or any OpenAI-compatible tool. Base URL: <span class="mono" id="base"></span></p>
+      <div class="field"><input id="kname" placeholder="Key name, e.g. My laptop" maxlength="40"><button class="cbtn" id="mk">Create key</button></div>
+      <div class="keybox" id="newkey"></div>
+      <div class="list" id="keys" style="margin-top:10px"></div>
+    </section>
+    <section class="card span6">
+      <h3>Activity</h3>
+      <div class="list" id="act"><p class="empty">Loading…</p></div>
+    </section>
+  </div>
+</div></main>
+<script src="js/wallet.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

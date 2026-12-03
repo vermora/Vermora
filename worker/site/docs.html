@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guide — Vermora</title><meta property="og:type" content="website"><meta property="og:site_name" content="Vermora"><meta property="og:url" content="https://vermora.xyz/"><meta property="og:title" content="Guide — Vermora"><meta property="og:description" content="Vermora is an AI agent that turns one sentence into a live website. Free every day, wallet sign-in, no setup."><meta property="og:image" content="https://vermora.xyz/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@Vermora_ai"><meta name="twitter:creator" content="@Vermora_ai"><meta name="twitter:title" content="Guide — Vermora"><meta name="twitter:description" content="Vermora is an AI agent that turns one sentence into a live website. Free every day, wallet sign-in, no setup."><meta name="twitter:image" content="https://vermora.xyz/og.jpg"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,500..800&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/engraved.css">
+<style>
+body{background:var(--paper);color:var(--ink)}
+.gh{position:sticky;top:0;z-index:10;background:rgba(8,11,16,.82);backdrop-filter:blur(8px);border-bottom:1px solid var(--line-ink)}
+.gh .wrap{display:flex;align-items:center;gap:16px;height:58px}
+.gh .sp{flex:1}
+.gh input{width:min(330px,40vw);border:1px solid var(--line-ink);background:rgba(226,237,255,.05);border-radius:10px;padding:8px 12px;font:400 12px var(--sans);color:var(--ink);outline:none}
+.gh input:focus{border-color:var(--ink)}
+.gh select{border:1px solid var(--line-ink);background:transparent;padding:7px;font:400 11px var(--sans);color:var(--ink)}
+.gh a.gb{font:600 15px var(--sans);text-decoration:none}
+.g{display:grid;grid-template-columns:190px minmax(0,1fr) 170px;gap:44px;padding:34px 0 100px}
+#gnav{position:sticky;top:80px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;font-size:12.5px;border-right:1px solid var(--line-ink);padding-right:10px}
+#gnav h5,#toc h5{font:600 13px var(--sans);opacity:.65;margin:18px 0 6px;font-weight:400}
+#gnav h5:first-child{margin-top:0}
+#gnav a{display:block;text-decoration:none;padding:3px 8px;border-left:2px solid transparent;opacity:.85}
+#gnav a:hover{opacity:1}
+#gnav a.on{border-color:var(--pri);background:rgba(var(--pri-rgb),.07);opacity:1}
+#gbody{max-width:600px}
+#gbody .h2{font-size:clamp(38px,4.4vw,60px);margin-bottom:14px}
+.sub{font-size:18px;color:var(--ink-2);max-width:460px;margin-bottom:26px;opacity:.95}
+h5.sec{font:600 13px var(--sans);opacity:.65;margin:30px 0 4px;padding-bottom:8px;border-bottom:1px solid var(--line-ink);font-weight:400}
+a.it{display:block;padding:12px 0;border-bottom:1px solid var(--line-ink);text-decoration:none;transition:padding .25s}
+a.it:hover{padding-left:8px}
+a.it b{display:block;font-weight:500;font-size:13.5px}
+a.it span{font-size:12.5px;opacity:.75}
+.art-body{font-size:14px;line-height:1.7}
+.art-body p,.art-body ul,.art-body ol,.art-body pre,.art-body table{margin-bottom:16px}
+.art-body h3{font:300 22px var(--cond);margin:34px 0 10px;scroll-margin-top:80px}
+.art-body ul,.art-body ol{padding-left:20px}
+.art-body li{margin-bottom:6px}
+.art-body code,.art-body kbd{font:400 12px var(--mono);background:rgba(3,24,61,.07);padding:1px 5px}
+.art-body pre{font:400 12px/1.7 var(--mono);background:var(--deep);color:var(--fg);padding:16px 18px;overflow:auto}
+.art-body a{color:var(--pri)}
+.pn{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line-ink);margin-top:50px;padding-top:20px}
+.pn a{text-decoration:none;font-size:14px}
+.pn small{display:block;font:600 13px var(--sans);opacity:.6;margin-bottom:4px}
+#toc{position:sticky;top:80px;align-self:start;font-size:12px}
+#toc a{display:block;text-decoration:none;opacity:.75;padding:2px 0}
+#toc a:hover{opacity:1}
+@media(max-width:980px){.g{grid-template-columns:1fr}#gnav{position:static;max-height:none;border:0;columns:2}#toc{display:none}.gh select{display:none}}
+</style>
+</head>
+<body>
+<header class="gh"><div class="wrap"><a class="logo" href="index.html"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="vmg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9DAF8"/><stop offset="1" stop-color="#4776C7"/></linearGradient></defs><path d="M50 52 L92 70 L50 88 L8 70 Z" fill="#3F67AC"/><path d="M50 46 L92 64 L50 82 L8 64 Z" fill="url(#vmg)"/><path d="M50 6 L55.5 26.5 L76 32 L55.5 37.5 L50 58 L44.5 37.5 L24 32 L44.5 26.5 Z" fill="url(#vmg)"/></svg>Vermora</a><span class="sp"></span><input id="gq" placeholder="Search the guide" aria-label="Search the guide"><a class="gb" href="#" data-soc="github">GitHub</a></div></header>
+<div class="wrap g">
+  <nav id="gnav" aria-label="Guide"></nav>
+  <main id="gbody"></main>
+  <aside id="toc"></aside>
+</div>
+<footer class="foot" style="padding:40px 0"><div class="wrap fbot" style="border:0;padding:0"><span>© 2026 VERMORA</span><span><a href="index.html" style="text-decoration:none">Home</a> · <a href="price.html" style="text-decoration:none">Model prices</a> · <a href="tokenomics.html" style="text-decoration:none">Tokenomics</a></span></div></footer>
+<script src="js/docs.js"></script>
+</body>
+</html>
