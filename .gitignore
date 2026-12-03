@@ -1,0 +1,16 @@
+node_modules/
+.wrangler/
+.dev.vars
+.env
+*.log
+
+# worker build output
+worker/dist/
+worker/src/assets.js
+worker/wrangler.toml
+
+# desktop build output
+desktop/out/
+
+.DS_Store
+Thumbs.db
