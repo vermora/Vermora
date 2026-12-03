@@ -19,7 +19,7 @@ function cfg(env) {
     buyBase: env.BUY_URL_BASE || 'https://montramarkets.xyz/token/',
     launchpad: env.LAUNCHPAD_NAME || 'Montra',
     caOld: env.TOKEN_CA_OLD || '',
-    rpcOld: env.RPC_URL_OLD || 'https://rpc.mainnet.chain.robinhood.com',
+    rpcOld: env.RPC_URL_OLD || '',
     markup: +(env.MARKUP || 1.25),
     minCredit: +(env.MIN_CREDIT || 0.002),
     welcome: +(env.WELCOME_CREDIT || 0),
@@ -168,7 +168,7 @@ async function tokenBalance(env, address) {
   if (row && now() - row.checked < 600000) return row.bal;
   try {
     const main = await balanceOn(c.rpc, c.ca, address);
-    let old = 0; if (isAddr(c.caOld)) { try { old = await balanceOn(c.rpcOld, c.caOld, address); } catch (e) { old = 0; } }
+    let old = 0; if (isAddr(c.caOld) && c.rpcOld) { try { old = await balanceOn(c.rpcOld, c.caOld, address); } catch (e) { old = 0; } }
     const bal = main + old;
     await run(env, 'INSERT INTO holders (address, bal, checked) VALUES (?,?,?) ON CONFLICT(address) DO UPDATE SET bal=excluded.bal, checked=excluded.checked', address, bal, now());
     return bal;

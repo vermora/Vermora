@@ -77,7 +77,6 @@ Every setting is an environment variable. Nothing secret lives in the code.
 | `RPC_URL` | `https://rpc.elysium.kinetiq.xyz` | RPC for balance checks |
 | `EXPLORER_URL` | Elysium explorer | Explorer links |
 | `BUY_URL_BASE` | `https://montramarkets.xyz/token/` | Buy link; the contract address is appended |
-| `TOKEN_CA_OLD`, `RPC_URL_OLD` | empty / Robinhood Chain RPC | Optional second token whose balance also counts toward holder access |
 | `X_URL`, `TELEGRAM_URL`, `GITHUB_URL` | | Social links; empty links are hidden |
 | `DOWNLOAD_WIN_URL` | empty | Windows app download link |
 | `OPENROUTER_API_KEY` | secret | Optional. With `TREASURY_ADDRESS`, turns on paid OpenRouter models |

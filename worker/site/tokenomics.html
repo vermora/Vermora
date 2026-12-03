@@ -98,7 +98,7 @@ ol.path b{font-size:24px;font-weight:650;letter-spacing:-.02em}
     <h1 id="h-tk">The token behind Vermora.</h1>
     <p>$VERM is Vermora's token on Elysium, launched on Montra. Holding it gives you more of the product today: a bigger free quota for the AI agent, checked straight from your wallet.</p>
     <div class="ca"><span class="mono">Contract</span><code id="tkca">Published at launch</code><button class="btn" id="tkcopy" hidden>Copy</button></div>
-    <div class="btns"><a class="btn solid" id="tkpons" href="#" hidden>Buy on Montra ↗</a><a class="btn" id="tkexp" href="#" hidden>Explorer ↗</a><a class="btn" href="/app">Try Vermora free</a></div>
+    <div class="btns"><a class="btn solid" id="tkbuy" href="#" hidden>Buy on Montra ↗</a><a class="btn" id="tkexp" href="#" hidden>Explorer ↗</a><a class="btn" href="/app">Try Vermora free</a></div>
   </div>
 </section>
 
@@ -165,7 +165,7 @@ document.querySelectorAll('[data-v="free"]').forEach(function(e){e.textContent=V
 document.querySelectorAll('[data-v="min"]').forEach(function(e){e.textContent=f(V.holderMin||1000000)});
 document.querySelectorAll('[data-v="hold"]').forEach(function(e){e.textContent=V.holderDaily||100});
 if(V.ca){document.getElementById('tkca').textContent=V.ca;var c=document.getElementById('tkcopy');c.hidden=false;c.onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(V.ca).then(function(){c.textContent='Copied'})};
-var p=document.getElementById('tkpons');p.href=V.buy||('https://montramarkets.xyz/token/'+V.ca);p.target='_blank';p.rel='noopener';p.hidden=false;
+var p=document.getElementById('tkbuy');p.href=V.buy||('https://montramarkets.xyz/token/'+V.ca);p.target='_blank';p.rel='noopener';p.hidden=false;
 var x=document.getElementById('tkexp');x.href=(V.explorer||'https://elysium.kinetiq.xyz/explorer')+'/address/'+V.ca;x.target='_blank';x.rel='noopener';x.hidden=false;
 var st=document.getElementById('tkstate');st.textContent='Live';st.className='pill live'}})();
 </script>
